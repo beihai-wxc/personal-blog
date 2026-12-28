@@ -20,13 +20,13 @@
           <dt>时间</dt>
           <dd>{{ $item.period }}</dd>
         </dl>
-        {{ with $item.url }}<a class="btn btn-line" href="{{ . }}">访问 {{ $item.name }}</a>{{ end }}
+        {{ with $item.url }}<a class="btn btn-line" href="{{ partial "url.html" . }}">访问 {{ $item.name }}</a>{{ end }}
       </article>
     {{ end }}
   </div>
   {{ if gt $total 3 }}
     <p class="projects-more">
-      <a class="btn" href="{{ "/projects/" | relURL }}">更多项目（共 {{ $total }} 个）</a>
+      <a class="btn" href="{{ partial "url.html" "/projects/" }}">更多项目（共 {{ $total }} 个）</a>
     </p>
   {{ end }}
 </section>

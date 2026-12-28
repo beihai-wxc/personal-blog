@@ -4,7 +4,7 @@
 {{- if not $pages -}}{{- $pages = where site.RegularPages "Section" "in" site.MainSections -}}{{- end -}}
 {{- $isPosts := and (eq .Kind "section") (eq .Section "post") -}}
 <nav class="crumbs" aria-label="面包屑">
-  <a href="{{ "/" | relURL }}">首页</a>
+  <a href="{{ site.Home.RelPermalink }}">首页</a>
   <span>/</span>
   <span>{{ .Title }}</span>
 </nav>

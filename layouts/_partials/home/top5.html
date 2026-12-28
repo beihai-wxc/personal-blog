@@ -19,7 +19,7 @@
       <li>
         <span class="top-n" style="--c:var(--{{ index (slice "red" "yellow" "green" "pink" "blue") (mod $i 5) }})">{{ add $i 1 }}</span>
         <div>
-          {{ with $it.url }}<a href="{{ . }}"><b>{{ $it.title }}</b></a>{{ else }}<b>{{ $it.title }}</b>{{ end }}
+          {{ with $it.url }}<a href="{{ partial "url.html" . }}"><b>{{ $it.title }}</b></a>{{ else }}<b>{{ $it.title }}</b>{{ end }}
           <p>{{ $it.desc }}</p>
         </div>
       </li>

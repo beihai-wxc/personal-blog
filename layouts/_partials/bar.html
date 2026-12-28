@@ -1,6 +1,6 @@
 {{- $wordmark := site.Params.wordmark | default site.Title -}}
 <header class="bar">
-  <a class="wordmark" href="{{ "/" | relURL }}">{{ $wordmark }}</a>
+  <a class="wordmark" href="{{ site.Home.RelPermalink }}">{{ $wordmark }}</a>
   <nav class="bar-nav" aria-label="主导航">
     {{ range site.Menus.main }}
       <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>

@@ -15,7 +15,7 @@
 {{- end -}}
 <div class="nums reveal" aria-label="站点数据">
   {{ range $i, $it := $items }}
-    <a class="num pop" href="{{ $it.href }}" style="--d:{{ mul $i 120 }}ms">
+    <a class="num pop" href="{{ partial "url.html" $it.href }}" style="--d:{{ mul $i 120 }}ms">
       {{ partial "blob.html" (dict "shape" ($it.shape | default 1) "color" ($it.color | default "yellow") "class" "num-blob") }}
       <span class="num-n">{{ $it.value }}</span>
       <span class="num-l">{{ $it.label }}</span>

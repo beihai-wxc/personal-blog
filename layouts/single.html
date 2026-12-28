@@ -57,7 +57,7 @@
 
       {{ if and site.Params.article.showTags .Params.tags }}
         <div class="article-tags">
-          {{ range .Params.tags }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}
+          {{ range .Params.tags }}<a href="{{ partial "url.html" (printf "/tags/%s/" (. | urlize)) }}">{{ . }}</a>{{ end }}
         </div>
       {{ end }}
 

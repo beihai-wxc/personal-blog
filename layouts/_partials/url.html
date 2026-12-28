@@ -1,0 +1,15 @@
+{{- /* 站内链接补上 baseURL 的子路径。
+       Hugo 的 relURL / absURL 对以「/」开头的路径不会补子路径（部署在 /personal-blog/ 时会跳到域名根），
+       所以先去掉开头的「/」再交给 relURL；锚点、外链原样返回；「/」返回站点首页地址。 */ -}}
+{{- $u := . | default "" -}}
+{{- if not $u -}}
+  {{- return "#" -}}
+{{- end -}}
+{{- if or (hasPrefix $u "#") (hasPrefix $u "http") (hasPrefix $u "mailto:") (hasPrefix $u "//") -}}
+  {{- return $u -}}
+{{- end -}}
+{{- $rel := strings.TrimPrefix "/" $u -}}
+{{- if not $rel -}}
+  {{- return site.Home.RelPermalink -}}
+{{- end -}}
+{{- return ($rel | relURL) -}}

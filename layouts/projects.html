@@ -2,7 +2,7 @@
 {{- $projects := hugo.Data.home.projects | default dict -}}
 {{- $items := $projects.items | default slice -}}
 <nav class="crumbs" aria-label="面包屑">
-  <a href="{{ "/" | relURL }}">首页</a>
+  <a href="{{ site.Home.RelPermalink }}">首页</a>
   <span>/</span>
   <span>{{ .Title }}</span>
 </nav>
@@ -24,7 +24,7 @@
           <dt>时间</dt>
           <dd>{{ $item.period }}</dd>
         </dl>
-        {{ with $item.url }}<a class="btn btn-line" href="{{ . }}">访问 {{ $item.name }}</a>{{ end }}
+        {{ with $item.url }}<a class="btn btn-line" href="{{ partial "url.html" . }}">访问 {{ $item.name }}</a>{{ end }}
       </article>
     {{ end }}
   </div>

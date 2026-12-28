@@ -2,7 +2,7 @@
 {{- $titles := site.Params.taxonomyTitles | default dict -}}
 {{- $title := index $titles .Data.Plural | default .Title -}}
 <nav class="crumbs" aria-label="面包屑">
-  <a href="{{ "/" | relURL }}">首页</a>
+  <a href="{{ site.Home.RelPermalink }}">首页</a>
   <span>/</span>
   <span>{{ $title }}</span>
 </nav>
