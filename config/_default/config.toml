@@ -1,0 +1,11 @@
+# 本地开发地址；上线前改成正式域名，例如 https://blog.example.com/
+baseurl = "http://localhost:1313/"
+locale  = "zh-cn"
+title   = "王献超的博客"
+
+# 让主题文案、日期格式按简体中文显示
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+
+[pagination]
+    pagerSize = 5
