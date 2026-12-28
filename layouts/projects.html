@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- $projects := hugo.Data.home.projects | default dict -}}
+{{- $items := $projects.items | default slice -}}
+<nav class="crumbs" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">首页</a>
+  <span>/</span>
+  <span>{{ .Title }}</span>
+</nav>
+<section class="sec sec-col" aria-labelledby="projects-all">
+  {{ partial "sec-title.html" (dict "id" "projects-all" "shape" 4 "color" "green" "text" (.Title | default "项目")) }}
+  {{ with .Content }}<div class="meta">{{ . }}</div>{{ end }}
+  <div class="projects">
+    {{ range $items }}
+      {{ $item := . }}
+      <article class="proj">
+        <div class="proj-head">
+          {{ partial "blob.html" (dict "shape" ($item.shape | default 1) "color" ($item.color | default "pink") "class" "proj-blob") }}
+          <h3>{{ $item.name }}</h3>
+        </div>
+        <p>{{ $item.desc }}</p>
+        <dl>
+          <dt>角色</dt>
+          <dd>{{ $item.role }}</dd>
+          <dt>时间</dt>
+          <dd>{{ $item.period }}</dd>
+        </dl>
+        {{ with $item.url }}<a class="btn btn-line" href="{{ . }}">访问 {{ $item.name }}</a>{{ end }}
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

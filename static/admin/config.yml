@@ -1,0 +1,669 @@
+# 内容管理后台配置（Decap CMS）
+# 入口：https://<站点地址>/admin/
+# 本地编辑：先跑 scripts/admin.ps1，再打开 http://localhost:1313/admin/
+#
+# 部署到 GitHub Pages 后，需要把 base_url 改成你的 OAuth 中转地址（见 README「后台登录」）。
+
+backend:
+  name: github
+  repo: beihai-wxc/personal-blog
+  branch: main
+  base_url: https://your-oauth-worker.workers.dev
+  auth_endpoint: auth
+
+# 本地编辑时走本地文件系统，不经过 GitHub
+local_backend: true
+
+# 直接提交到 main（单人站点）；改成 editorial_workflow 会先开 PR 审核
+publish_mode: simple
+
+site_url: https://beihai-wxc.github.io/personal-blog/
+display_url: https://beihai-wxc.github.io/personal-blog/
+locale: zh_Hans
+load_config_file: false
+
+media_folder: static/img
+public_folder: /img
+
+collections:
+  # ------------------------------------------------------------------ 文章
+  - name: post
+    label: 文章
+    label_singular: 文章
+    folder: content/post
+    path: "{{slug}}/index"
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    # 新建文章时，目录名 = 「网址后缀」字段（必须是英文/数字/连字符）
+    slug: "{{fields.slug}}"
+    # 目录名重复时直接报错，避免两篇文章抢同一个网址
+    slug_collision: reject
+    # 图片和附件存放在文章自己的目录里，字段值是相对文件名（Hugo Page Bundle 的写法）
+    media_folder: ""
+    public_folder: ""
+    summary: "{{title}} · {{date}}"
+    fields:
+      - label: 标题
+        name: title
+        widget: string
+      - label: 简介
+        name: description
+        widget: text
+        hint: 一句话摘要，显示在列表页和分享卡片上
+      - label: 网址后缀
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 只能用小写字母、数字和连字符，例如 pytorch-basics]
+        hint: 决定文章网址 /p/网址后缀/，同时也是文章目录名；首次保存后改这里只影响网址，不改目录名
+      - label: 发布日期
+        name: date
+        widget: datetime
+        required: false
+        format: "YYYY-MM-DD HH:mm:ss"
+        time_format: "HH:mm:ss"
+        picker_utc: false
+        hint: 留空 = 保存时自动填入当前时间；需要补录旧文章时再手动选择
+      - label: 草稿
+        name: draft
+        widget: boolean
+        default: false
+        hint: 打开后不会出现在站点上
+      - label: 分类
+        name: categories
+        widget: select
+        multiple: true
+        default: [学习笔记]
+        options: [学习笔记, 实践记录, 读书笔记, 教程, 随笔]
+        hint: 决定列表页圆点颜色；新增分类请在 static/admin/config.yml 的 options 里加一项
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        default: []
+      - label: 首页精选
+        name: featured
+        widget: boolean
+        default: false
+        hint: 打开后进入首页「精选文章 Top 5」
+      - label: 封面图
+        name: image
+        widget: image
+        required: false
+        hint: 上传后文件会放进文章目录
+      - label: 视频链接
+        name: video
+        widget: string
+        required: false
+        hint: 填视频页面地址，文章里会出现「观看视频」按钮；不传视频文件
+      - label: 附件
+        name: files
+        widget: list
+        required: false
+        hint: 上传讲义、PDF 等资料，会在文章末尾列出下载链接
+        fields:
+          - label: 显示名称
+            name: name
+            widget: string
+          - label: 文件
+            name: file
+            widget: file
+      - label: 正文
+        name: body
+        widget: markdown
+        required: false
+        hint: 留空也能发布；用「导入文章文件」时正文会自动写入
+
+  # ------------------------------------------------------------------ 关于页
+  - name: about
+    label: 关于页
+    files:
+      - name: about
+        label: 关于
+        file: content/about/index.md
+        format: yaml-frontmatter
+        extension: md
+        fields:
+          - label: 标题
+            name: title
+            widget: string
+          - label: 发布日期
+            name: date
+            widget: datetime
+            required: false
+            format: "YYYY-MM-DD HH:mm:ss"
+            time_format: "HH:mm:ss"
+            picker_utc: false
+            hint: 留空 = 保存时自动填入当前时间
+          - label: 简介
+            name: description
+            widget: text
+            required: false
+          - label: 正文
+            name: body
+            widget: markdown
+            required: false
+            hint: 留空也能发布；用「导入文章文件」时正文会自动写入
+
+  # ------------------------------------------------------------------ 首页内容
+  - name: home
+    label: 首页内容
+    files:
+      - name: home
+        label: 首页各区块
+        file: data/home.yaml
+        fields:
+          - label: Hero（巨型字与关键词）
+            name: hero
+            widget: object
+            fields:
+              - label: 巨型字
+                name: big
+                widget: string
+                required: false
+                hint: 留空 = 当前年份
+              - label: 巨型字上的彩色圆
+                name: blobs
+                widget: list
+                required: false
+                fields:
+                  - label: 第几个字符（从 0 开始）
+                    name: index
+                    widget: number
+                    value_type: int
+                  - label: 颜色
+                    name: color
+                    widget: select
+                    options: [red, yellow, green, pink, blue, orange]
+                  - label: 宽
+                    name: w
+                    widget: string
+                    default: "52%"
+                  - label: 高
+                    name: h
+                    widget: string
+                    default: "60%"
+                  - label: 上边距
+                    name: top
+                    widget: string
+                    default: "22%"
+                  - label: 左边距
+                    name: left
+                    widget: string
+                    default: "24%"
+              - label: 三个关键词
+                name: words
+                widget: list
+                field:
+                  label: 关键词
+                  name: word
+                  widget: string
+              - label: 关键词之间的圆点颜色
+                name: dots
+                widget: list
+                field:
+                  label: 颜色
+                  name: color
+                  widget: select
+                  options: [red, yellow, green, pink, blue, orange]
+              - label: 贴纸
+                name: stickers
+                widget: list
+                required: false
+                fields:
+                  - label: 贴纸
+                    name: id
+                    widget: select
+                    options: [laptop, hand, plane, lens, rocket, sprout]
+                  - label: 左
+                    name: left
+                    widget: string
+                  - label: 上
+                    name: top
+                    widget: string
+                  - label: 宽
+                    name: width
+                    widget: string
+                  - label: 旋转角度
+                    name: rot
+                    widget: number
+                    value_type: int
+                    default: 0
+                  - label: 出现延迟（毫秒）
+                    name: delay
+                    widget: number
+                    value_type: int
+                    default: 0
+
+          - label: 文章区
+            name: writing
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 说明文字
+                name: meta
+                widget: string
+                required: false
+              - label: 首页最多显示几篇
+                name: limit
+                widget: number
+                value_type: int
+                default: 0
+                hint: 0 = 显示全部
+
+          - label: 项目
+            name: projects
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 项目列表
+                name: items
+                widget: list
+                fields:
+                  - label: 名称
+                    name: name
+                    widget: string
+                  - label: 描述
+                    name: desc
+                    widget: text
+                  - label: 角色
+                    name: role
+                    widget: string
+                  - label: 时间
+                    name: period
+                    widget: string
+                  - label: 链接
+                    name: url
+                    widget: string
+                    required: false
+                  - label: 色块颜色
+                    name: color
+                    widget: select
+                    options: [red, yellow, green, pink, blue, orange]
+                  - label: 色块形状（1-5）
+                    name: shape
+                    widget: number
+                    value_type: int
+                    min: 1
+                    max: 5
+                    default: 1
+
+          - label: 年度数据
+            name: stats
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 说明文字
+                name: meta
+                widget: string
+                required: false
+              - label: 大号数字
+                name: big
+                widget: string
+              - label: 彩色标签
+                name: tags
+                widget: list
+                fields:
+                  - label: 大字
+                    name: big
+                    widget: string
+                  - label: 小字
+                    name: small
+                    widget: string
+              - label: 月份刻度尺
+                name: ruler
+                widget: object
+                fields:
+                  - label: 最忙的月份
+                    name: hot
+                    widget: string
+                    required: false
+                    hint: 例如 2月；留空则不高亮
+                  - label: 最长连续月份
+                    name: streak
+                    widget: string
+                    required: false
+                    hint: 例如 8月；留空则不高亮
+                  - label: 刻度尺说明
+                    name: note
+                    widget: string
+                    required: false
+
+          - label: 椭圆金句
+            name: verdict
+            widget: object
+            fields:
+              - label: 环形文字
+                name: ring
+                widget: string
+                hint: 例如「学习 · 记录 · 成长 · 」
+              - label: 环形文字重复次数
+                name: repeat
+                widget: number
+                value_type: int
+                default: 8
+                hint: 用来填满一圈，文字越长填得越小
+              - label: 中间那句话
+                name: text
+                widget: text
+
+          - label: 气泡数字
+            name: bubbles
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 用标签自动生成
+                name: auto
+                widget: boolean
+                default: false
+                hint: 打开后忽略下面的列表，改用标签数量生成气泡
+              - label: 气泡列表
+                name: items
+                widget: list
+                required: false
+                fields:
+                  - label: 大字
+                    name: big
+                    widget: string
+                  - label: 说明
+                    name: text
+                    widget: string
+                  - label: 大小（1 最大，3 最小）
+                    name: size
+                    widget: number
+                    value_type: int
+                    min: 1
+                    max: 3
+                    default: 3
+
+          - label: 时间线
+            name: timeline
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 季度
+                name: items
+                widget: list
+                fields:
+                  - label: 季度名
+                    name: q
+                    widget: string
+                    hint: 例如 Q1
+                  - label: 这一季度的事
+                    name: items
+                    widget: list
+                    field:
+                      label: 一条
+                      name: item
+                      widget: string
+
+          - label: 精选 Top 5
+            name: top5
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 列表
+                name: items
+                widget: list
+                required: false
+                hint: 留空则自动取「首页精选」的文章
+                fields:
+                  - label: 标题
+                    name: title
+                    widget: string
+                  - label: 说明
+                    name: desc
+                    widget: text
+
+          - label: 搁置的计划
+            name: dropped
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 原因标签
+                name: label
+                widget: string
+                default: 真实原因
+              - label: 列表
+                name: items
+                widget: list
+                fields:
+                  - label: 计划名称
+                    name: title
+                    widget: string
+                  - label: 说明
+                    name: desc
+                    widget: text
+                  - label: 真实原因
+                    name: why
+                    widget: text
+                    required: false
+
+          - label: 复盘卡片
+            name: patterns
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 列表
+                name: items
+                widget: list
+                fields:
+                  - label: 标题
+                    name: title
+                    widget: string
+                  - label: 说明
+                    name: desc
+                    widget: text
+
+          - label: 能力对比
+            name: skills
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 左边标签
+                name: start_label
+                widget: string
+                default: 年初
+              - label: 左边内容
+                name: start
+                widget: text
+              - label: 右边标签
+                name: end_label
+                widget: string
+                default: 年末
+              - label: 右边内容
+                name: end
+                widget: text
+              - label: 还缺什么
+                name: missing
+                widget: text
+                required: false
+
+          - label: 下一阶段计划
+            name: notes
+            widget: object
+            fields:
+              - label: 标题
+                name: title
+                widget: string
+              - label: 计划
+                name: items
+                widget: list
+                field:
+                  label: 一条计划
+                  name: item
+                  widget: text
+
+          - label: 结尾
+            name: closing
+            widget: object
+            fields:
+              - label: 文字
+                name: text
+                widget: text
+              - label: 按钮文字
+                name: button_text
+                widget: string
+              - label: 按钮链接
+                name: button_url
+                widget: string
+                hint: 站内地址，例如 /archives/
+
+  # ------------------------------------------------------------------ 站点设置
+  - name: params
+    label: 站点设置
+    files:
+      - name: params
+        label: 站点参数
+        file: config/_default/params.yaml
+        fields:
+          - label: 站名
+            name: wordmark
+            widget: string
+          - label: 副标题
+            name: tagline
+            widget: string
+            required: false
+          - label: 站点简介
+            name: description
+            widget: text
+          - label: 起始年份
+            name: since
+            widget: number
+            value_type: int
+          - label: 浏览器图标
+            name: favicon
+            widget: string
+            required: false
+          - label: 头像
+            name: avatar
+            widget: string
+            required: false
+          - label: 日期格式
+            name: dateFormat
+            widget: string
+            hint: Go 时间布局，例如 2006年1月2日
+          - label: 统计栏目
+            name: mainSections
+            widget: list
+            field:
+              label: 栏目
+              name: section
+              widget: string
+          - label: 贴纸
+            name: sticker
+            widget: object
+            fields:
+              - label: 显示「加个贴纸」按钮
+                name: enabled
+                widget: boolean
+                default: true
+              - label: 按钮文字
+                name: button
+                widget: string
+          - label: 文章页
+            name: article
+            widget: object
+            fields:
+              - label: 显示目录
+                name: toc
+                widget: boolean
+                default: true
+              - label: 显示阅读时长
+                name: readingTime
+                widget: boolean
+                default: true
+              - label: 显示字数
+                name: wordCount
+                widget: boolean
+                default: true
+              - label: 显示封面图
+                name: showCover
+                widget: boolean
+                default: true
+              - label: 显示标签
+                name: showTags
+                widget: boolean
+                default: true
+          - label: 页脚
+            name: footer
+            widget: object
+            fields:
+              - label: 补充说明
+                name: note
+                widget: string
+                required: false
+              - label: 版权文字
+                name: copyright
+                widget: string
+                required: false
+                hint: 留空自动生成「© 年份 站名」
+          - label: 分类与标签页标题
+            name: taxonomyTitles
+            widget: object
+            fields:
+              - label: 分类页标题
+                name: categories
+                widget: string
+              - label: 标签页标题
+                name: tags
+                widget: string
+
+  # ------------------------------------------------------------------ 导航菜单
+  - name: menu
+    label: 导航菜单
+    files:
+      - name: menu
+        label: 菜单
+        file: config/_default/menu.yaml
+        fields:
+          - label: 顶部导航
+            name: main
+            widget: list
+            fields:
+              - label: 名称
+                name: name
+                widget: string
+              - label: 链接
+                name: url
+                widget: string
+                hint: 站内地址，例如 /archives/
+              - label: 排序
+                name: weight
+                widget: number
+                value_type: int
+                default: 1
+          - label: 页脚链接
+            name: footer
+            widget: list
+            fields:
+              - label: 名称
+                name: name
+                widget: string
+              - label: 链接
+                name: url
+                widget: string
+                hint: 只填站内地址，不放邮箱、社交账号和二维码
+              - label: 排序
+                name: weight
+                widget: number
+                value_type: int
+                default: 1

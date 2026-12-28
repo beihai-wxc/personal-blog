@@ -1,0 +1,15 @@
+{{- /* 贴纸图形本体：优先用 assets/stickers/<id>.(svg|png|webp|jpg)，否则用内置手绘 SVG */ -}}
+{{- $id := .id -}}
+{{- $img := "" -}}
+{{- range (slice "svg" "png" "webp" "jpg" "jpeg") -}}
+  {{- if not $img -}}
+    {{- with resources.Get (printf "stickers/%s.%s" $id .) -}}
+      {{- $img = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $img -}}
+  <img src="{{ $img }}" alt="" draggable="false">
+{{- else -}}
+  {{- partial (printf "stickers/%s.html" $id) . -}}
+{{- end -}}

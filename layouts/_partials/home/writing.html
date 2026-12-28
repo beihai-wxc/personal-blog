@@ -1,0 +1,14 @@
+{{- $w := hugo.Data.home.writing | default dict -}}
+{{- $posts := where site.RegularPages "Section" "post" -}}
+{{- $limit := $w.limit | default 0 | int -}}
+{{- if gt $limit 0 -}}{{- $posts = first $limit $posts -}}{{- end -}}
+<section class="sec" aria-labelledby="writing">
+  <div class="sec-side">
+    {{ partial "sec-title.html" (dict "id" "writing" "shape" 1 "color" "yellow" "text" ($w.title | default "文章")) }}
+    {{ with $w.meta }}<p class="meta">{{ . }}</p>{{ end }}
+    {{ partial "tally.html" . }}
+  </div>
+  <div class="sec-main">
+    {{ partial "post-months.html" (dict "pages" $posts) }}
+  </div>
+</section>

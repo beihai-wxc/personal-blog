@@ -1,0 +1,30 @@
+{{- with hugo.Data.home.top5 -}}
+{{- $t := . -}}
+{{- $items := $t.items -}}
+{{- if not $items -}}
+  {{- $posts := where site.RegularPages "Section" "post" -}}
+  {{- $featured := where $posts "Params.featured" true -}}
+  {{- if not $featured -}}{{- $featured = first 5 $posts -}}{{- end -}}
+  {{- $items = slice -}}
+  {{- range first 5 $featured -}}
+    {{- $desc := .Description | default (.Summary | plainify | truncate 60) -}}
+    {{- $items = $items | append (dict "title" .LinkTitle "desc" $desc "url" .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $items -}}
+<section class="sec sec-col" aria-labelledby="top5">
+  {{ partial "sec-title.html" (dict "id" "top5" "shape" 5 "color" "green" "text" ($t.title | default "精选 Top 5")) }}
+  <ol class="top5">
+    {{ range $i, $it := $items }}
+      <li>
+        <span class="top-n" style="--c:var(--{{ index (slice "red" "yellow" "green" "pink" "blue") (mod $i 5) }})">{{ add $i 1 }}</span>
+        <div>
+          {{ with $it.url }}<a href="{{ . }}"><b>{{ $it.title }}</b></a>{{ else }}<b>{{ $it.title }}</b>{{ end }}
+          <p>{{ $it.desc }}</p>
+        </div>
+      </li>
+    {{ end }}
+  </ol>
+</section>
+{{- end -}}
+{{- end -}}

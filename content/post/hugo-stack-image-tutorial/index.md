@@ -3,6 +3,7 @@ title: 在 Hugo Stack 里插入并放大教程图片
 description: 用 Page Bundle 管理教程配图，验证多图排版和 PhotoSwipe 点击放大。
 slug: hugo-stack-image-tutorial
 date: 2026-12-27 18:00:00 +0800
+draft: true
 image: 1.jpg
 categories:
     - 教程

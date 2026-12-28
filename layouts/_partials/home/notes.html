@@ -1,0 +1,17 @@
+{{- with hugo.Data.home.notes -}}
+{{- $n := . -}}
+<section class="sec sec-col notes" aria-labelledby="notes">
+  <div class="notes-head">
+    {{ partial "sec-title.html" (dict "id" "notes" "shape" 3 "color" "green" "text" ($n.title | default "下一阶段计划")) }}
+    {{ partial "sticker.html" (dict "id" "sprout" "style" "position:relative;width:clamp(88px,12vw,150px);" "rot" 6 "delay" 0) }}
+  </div>
+  <ol class="notes-list">
+    {{ range $i, $text := $n.items }}
+      <li style="--c:var(--{{ index (slice "yellow" "green" "pink" "blue" "red") (mod $i 5) }})">
+        <span class="note-n">{{ add $i 1 }}</span>
+        <p>{{ $text }}</p>
+      </li>
+    {{ end }}
+  </ol>
+</section>
+{{- end -}}

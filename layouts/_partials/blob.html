@@ -1,0 +1,14 @@
+{{- /* 手绘色块。参数：shape(1-5) / color(色名或色值) / class / style */ -}}
+{{- $shape := .shape | default 1 | int -}}
+{{- $paths := slice
+  "M52 22c34-22 92-18 118 14s26 84-8 114-88 38-120 6S18 44 52 22z"
+  "M152 12c38 40 42 106 0 144S42 198 12 178C72 138 110 82 152 12z"
+  "M98 10c30 28 78 86 94 176H8C32 118 70 42 98 10z"
+  "M62 8c30-8 40 28 68 50s68 38 54 86-78 58-116 38S-4 118 22 80 32 16 62 8z"
+  "M100 6c52 0 94 42 94 94s-42 94-94 94S6 152 6 100 48 6 100 6z"
+-}}
+{{- $c := .color | default "yellow" -}}
+{{- $fill := cond (or (hasPrefix $c "var(") (hasPrefix $c "#")) $c (printf "var(--%s)" $c) -}}
+<svg class="blob{{ with .class }} {{ . }}{{ end }}" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"{{ with .style }} style="{{ . | safeCSS }}"{{ end }}>
+  <path d="{{ index $paths (mod (sub $shape 1) 5) }}" fill="{{ $fill }}"></path>
+</svg>

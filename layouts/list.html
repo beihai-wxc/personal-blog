@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $pages := .RegularPagesRecursive -}}
+{{- if not $pages -}}{{- $pages = .Pages -}}{{- end -}}
+{{- if not $pages -}}{{- $pages = where site.RegularPages "Section" "in" site.MainSections -}}{{- end -}}
+{{- $isPosts := and (eq .Kind "section") (eq .Section "post") -}}
+<nav class="crumbs" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">首页</a>
+  <span>/</span>
+  <span>{{ .Title }}</span>
+</nav>
+<section class="sec">
+  <div class="sec-side">
+    {{ partial "sec-title.html" (dict "id" "list-title" "shape" 1 "color" "yellow" "text" .Title) }}
+    {{ with .Content }}<div class="meta">{{ . }}</div>{{ end }}
+    <p class="meta" data-filter-status>共 {{ len $pages }} 篇</p>
+    {{ if $isPosts }}
+      {{ partial "filters.html" (dict "pages" $pages) }}
+    {{ else }}
+      {{ partial "tally.html" . }}
+    {{ end }}
+  </div>
+  <div class="sec-main">
+    {{ if $isPosts }}
+      {{ partial "post-months.html" (dict "pages" $pages "filterable" true) }}
+      <p class="empty" data-filter-empty hidden>没有符合筛选条件的文章，换个条件或点「显示全部文章」。</p>
+    {{ else }}
+      {{ $paginator := .Paginate $pages }}
+      {{ partial "post-months.html" (dict "pages" $paginator.Pages) }}
+      {{ partial "pager.html" $paginator }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

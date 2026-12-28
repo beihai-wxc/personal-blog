@@ -1,0 +1,25 @@
+{{- with hugo.Data.home.bubbles -}}
+{{- $b := . -}}
+{{- $items := $b.items -}}
+{{- if $b.auto -}}
+  {{- $items = slice -}}
+  {{- range $i, $t := first 7 site.Taxonomies.tags.ByCount -}}
+    {{- $size := 3 -}}
+    {{- if eq $i 0 -}}{{- $size = 1 -}}{{- else if lt $i 3 -}}{{- $size = 2 -}}{{- end -}}
+    {{- $items = $items | append (dict "big" $t.Count "text" $t.Page.LinkTitle "size" $size) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $items -}}
+<section class="sec sec-col" aria-labelledby="keynums">
+  {{ partial "sec-title.html" (dict "id" "keynums" "shape" 2 "color" "pink" "text" ($b.title | default "关键数字")) }}
+  <div class="bubbles">
+    {{ range $i, $it := $items }}
+      <div class="bub reveal-self s{{ $it.size | default 3 }}" style="--d:{{ mul (mod $i 3) 90 }}ms;background:var(--{{ index (slice "red" "green" "pink" "blue" "yellow" "red" "green") (mod $i 7) }})">
+        <span class="bub-n">{{ $it.big }}</span>
+        <span class="bub-t">{{ $it.text }}</span>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}
+{{- end -}}

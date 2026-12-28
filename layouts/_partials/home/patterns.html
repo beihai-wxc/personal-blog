@@ -1,0 +1,14 @@
+{{- with hugo.Data.home.patterns -}}
+{{- $p := . -}}
+<section class="sec sec-col" aria-labelledby="patterns">
+  {{ partial "sec-title.html" (dict "id" "patterns" "shape" 4 "color" "blue" "text" ($p.title | default "复盘")) }}
+  <ul class="patterns">
+    {{ range $i, $it := $p.items }}
+      <li style="--c:var(--{{ index (slice "red" "yellow" "green" "pink" "blue") (mod $i 5) }})">
+        <h3>{{ $it.title }}</h3>
+        <p>{{ $it.desc }}</p>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{- end -}}

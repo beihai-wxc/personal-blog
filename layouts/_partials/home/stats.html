@@ -1,0 +1,30 @@
+{{- with hugo.Data.home.stats -}}
+{{- $s := . -}}
+{{- $ruler := $s.ruler | default dict -}}
+{{- $hot := $ruler.hot -}}
+{{- $streak := $ruler.streak -}}
+{{- $note := $ruler.note -}}
+<section class="sec" aria-labelledby="stats">
+  <div class="sec-side">
+    {{ partial "sec-title.html" (dict "id" "stats" "shape" 5 "color" "blue" "text" ($s.title | default "数据")) }}
+    {{ with $s.meta }}<p class="meta">{{ . }}</p>{{ end }}
+  </div>
+  <div class="sec-main">
+    <p class="gh-big">{{ $s.big }}</p>
+    <ul class="gh-tags">
+      {{ range $i, $t := $s.tags }}
+        <li style="--c:var(--{{ index (slice "red" "yellow" "green" "pink" "blue") (mod $i 5) }})">
+          <b>{{ $t.big }}</b>
+          <span>{{ $t.small }}</span>
+        </li>
+      {{ end }}
+    </ul>
+    <div class="ruler"{{ with $note }} aria-label="{{ . }}"{{ end }}>
+      {{ range (slice "1月" "2月" "3月" "4月" "5月" "6月" "7月" "8月" "9月" "10月" "11月" "12月") }}
+        <span class="{{ if eq . $hot }}hot{{ else if eq . $streak }}streak{{ end }}">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ with $note }}<p class="ruler-note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+{{- end -}}

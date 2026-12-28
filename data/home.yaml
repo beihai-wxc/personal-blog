@@ -1,0 +1,212 @@
+# 首页内容数据入口（可替换）
+# 注意：这个文件在后台保存后会被整体重写，注释会丢失；字段说明见 README「怎么填内容」。
+# 某个区块整段删掉，首页对应的区块会自动隐藏。
+# 颜色可填：red / yellow / green / pink / blue / orange；形状 shape 可填 1 ~ 5。
+
+hero:
+  big: ""
+  blobs:
+    - index: 1
+      color: yellow
+      w: "52%"
+      h: "60%"
+      top: "22%"
+      left: "24%"
+    - index: 3
+      color: blue
+      w: "50%"
+      h: "40%"
+      top: "48%"
+      left: "25%"
+  words:
+    - 学习
+    - 记录
+    - 成长
+  dots:
+    - yellow
+    - blue
+    - red
+  stickers:
+    - id: laptop
+      left: "1%"
+      top: "-14%"
+      width: "17%"
+      rot: -6
+      delay: 300
+    - id: hand
+      left: "34%"
+      top: "56%"
+      width: "19%"
+      rot: 8
+      delay: 550
+    - id: plane
+      left: "84%"
+      top: "-22%"
+      width: "15%"
+      rot: 6
+      delay: 800
+    - id: lens
+      left: "60%"
+      top: "-10%"
+      width: "12%"
+      rot: -12
+      delay: 1050
+
+writing:
+  title: 文章
+  meta: 占位：这里显示文章统计说明
+  limit: 0
+
+projects:
+  title: 项目
+  items:
+    - name: 项目名称 A
+      desc: 占位：一句话说明这个项目做了什么、解决什么问题。
+      role: 角色
+      period: 2026 –
+      url: "#"
+      color: pink
+      shape: 3
+    - name: 项目名称 B
+      desc: 占位：一句话说明这个项目做了什么、解决什么问题。
+      role: 角色
+      period: 2026 –
+      url: "#"
+      color: blue
+      shape: 2
+    - name: 项目名称 C
+      desc: 占位：一句话说明这个项目做了什么、解决什么问题。
+      role: 角色
+      period: 2026 –
+      url: "#"
+      color: yellow
+      shape: 1
+
+stats:
+  title: 学习数据
+  meta: 占位：数据快照日期 2026-12-31
+  big: "000"
+  tags:
+    - big: 000 项
+      small: 占位标签说明
+    - big: 00 天
+      small: 占位标签说明
+    - big: 0 个
+      small: 占位标签说明
+    - big: 00%
+      small: 占位标签说明
+    - big: 00 小时
+      small: 占位标签说明
+  ruler:
+    hot: 2月
+    streak: 8月
+    note: 占位：最忙的一天与最长连续记录
+
+verdict:
+  ring: "学习 · 记录 · 成长 · "
+  repeat: 8
+  text: 这里放一句年度总结（占位文字，替换成你自己的话）
+
+bubbles:
+  title: 关键数字
+  auto: false
+  items:
+    - big: "00"
+      text: 占位：关键数字说明
+      size: 1
+    - big: "00"
+      text: 占位：关键数字说明
+      size: 2
+    - big: "00"
+      text: 占位：关键数字说明
+      size: 3
+    - big: "00"
+      text: 占位：关键数字说明
+      size: 3
+    - big: "00"
+      text: 占位：关键数字说明
+      size: 2
+    - big: "00"
+      text: 占位：关键数字说明
+      size: 3
+    - big: "00"
+      text: 占位：关键数字说明
+      size: 2
+
+timeline:
+  title: 时间线
+  items:
+    - q: Q1
+      items:
+        - 占位：一月做了什么
+        - 占位：二月做了什么
+        - 占位：这一季度的关键节点
+    - q: Q2
+      items:
+        - 占位：这一季度做了什么
+        - 占位：这一季度的关键节点
+    - q: Q3
+      items:
+        - 占位：这一季度做了什么
+        - 占位：这一季度的关键节点
+    - q: Q4
+      items:
+        - 占位：这一季度做了什么
+        - 占位：这一季度的关键节点
+
+top5:
+  title: 精选文章 Top 5
+  items:
+    - title: 占位：精选标题一
+      desc: 占位：为什么这件事值得记一笔。
+    - title: 占位：精选标题二
+      desc: 占位：为什么这件事值得记一笔。
+    - title: 占位：精选标题三
+      desc: 占位：为什么这件事值得记一笔。
+    - title: 占位：精选标题四
+      desc: 占位：为什么这件事值得记一笔。
+    - title: 占位：精选标题五
+      desc: 占位：为什么这件事值得记一笔。
+
+dropped:
+  title: 搁置的计划
+  label: 真实原因
+  items:
+    - title: 占位：计划名称
+      desc: 占位：原本想做什么、停在了哪里。
+      why: 占位：一句话说清真正的原因。
+    - title: 占位：计划名称
+      desc: 占位：原本想做什么、停在了哪里。
+      why: 占位：一句话说清真正的原因。
+    - title: 占位：计划名称
+      desc: 占位：原本想做什么、停在了哪里。
+
+patterns:
+  title: 反复出现的问题
+  items:
+    - title: 占位：问题一
+      desc: 占位：这个问题是怎么反复出现的、可以怎么改。
+    - title: 占位：问题二
+      desc: 占位：这个问题是怎么反复出现的、可以怎么改。
+    - title: 占位：问题三
+      desc: 占位：这个问题是怎么反复出现的、可以怎么改。
+
+skills:
+  title: 能力变化：年初 vs 年末
+  start_label: 年初
+  start: 占位：年初的状态，一两句话。
+  end_label: 年末
+  end: 占位：年末的状态，一两句话。
+  missing: 占位：还缺什么、接下来补哪一块。
+
+notes:
+  title: 3 notes for 2027
+  items:
+    - 占位：计划一，写清「做到什么算完成」。
+    - 占位：计划二，写清「做到什么算完成」。
+    - 占位：计划三，写清「做到什么算完成」。
+
+closing:
+  text: 占位：这里写一段收尾的话，可以是一年的回顾，也可以是接下来的方向。
+  button_text: 全部文章
+  button_url: /archives/

@@ -1,0 +1,19 @@
+{{- with hugo.Data.home.verdict -}}
+{{- $ring := .ring | default "" -}}
+{{- $times := .repeat | default 8 | int -}}
+{{- $text := "" -}}
+{{- range (seq $times) -}}{{- $text = print $text $ring -}}{{- end -}}
+<section class="oval reveal" aria-label="一句话总结">
+  <div class="oval-stage">
+    <div class="oval-wide">
+      {{ partial "oval-svg.html" (dict "w" 1200 "h" 640 "rx" 560 "ry" 290 "frx" 520 "fry" 252 "fs" 30 "text" $text "id" "ring-wide") }}
+    </div>
+    <div class="oval-tall">
+      {{ partial "oval-svg.html" (dict "w" 600 "h" 760 "rx" 276 "ry" 360 "frx" 244 "fry" 326 "fs" 26 "text" $text "id" "ring-tall") }}
+    </div>
+    <p class="verdict">{{ .text }}</p>
+    {{ partial "sticker.html" (dict "id" "rocket" "style" "left:4%;top:8%;width:13%;" "rot" -14 "delay" 200) }}
+    {{ partial "sticker.html" (dict "id" "lens" "style" "left:84%;top:62%;width:12%;" "rot" 10 "delay" 450) }}
+  </div>
+</section>
+{{- end -}}

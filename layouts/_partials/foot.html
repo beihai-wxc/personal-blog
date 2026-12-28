@@ -1,0 +1,15 @@
+{{- $wordmark := site.Params.wordmark | default site.Title -}}
+<footer class="foot">
+  <div>
+    <p class="wordmark">{{ $wordmark }}</p>
+    {{ with site.Params.tagline }}<p class="meta">{{ . }}</p>{{ end }}
+  </div>
+  <nav class="foot-links" aria-label="站内链接">
+    {{ range site.Menus.footer }}
+      <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+    {{ end }}
+  </nav>
+  <p class="meta">
+    {{ with site.Params.footer.copyright }}{{ . }}{{ else }}© {{ now.Year }} {{ $wordmark }}{{ end }}
+  </p>
+</footer>

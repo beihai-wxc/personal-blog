@@ -1,11 +1,17 @@
 # 本地开发地址；上线前改成正式域名，例如 https://blog.example.com/
 baseurl = "http://localhost:1313/"
 locale  = "zh-cn"
-title   = "王献超的博客"
+title   = "cx的学习日常"
 
 # 让主题文案、日期格式按简体中文显示
 defaultContentLanguage = "zh-cn"
 hasCJKLanguage = true
 
+# 站点时区：后台保存的日期不带时区偏移，按这个时区解析，否则会被当成 UTC 而变成「未来时间」不发布
+timeZone = "Asia/Shanghai"
+
+enableRobotsTXT = true
+summaryLength   = 120
+
 [pagination]
-    pagerSize = 5
+    pagerSize = 12

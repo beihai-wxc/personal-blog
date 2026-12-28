@@ -1,9 +1,0 @@
-# 导航和社交链接。
-# 页面菜单位于各内容文件的 front matter 中；这里先留空，后续再补 GitHub、邮箱等社交链接。
-# 示例：
-# [[social]]
-#     identifier = "github"
-#     name       = "GitHub"
-#     url        = "https://github.com/your-name"
-#     [social.params]
-#         icon = "brand-github"

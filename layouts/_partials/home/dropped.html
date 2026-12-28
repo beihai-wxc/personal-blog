@@ -1,0 +1,19 @@
+{{- with hugo.Data.home.dropped -}}
+{{- $d := . -}}
+<section class="sec" aria-labelledby="dropped">
+  <div class="sec-side">
+    {{ partial "sec-title.html" (dict "id" "dropped" "shape" 2 "color" "red" "text" ($d.title | default "搁置的计划")) }}
+  </div>
+  <ul class="sec-main dropped">
+    {{ range $d.items }}
+      <li>
+        <h3>{{ .title }}</h3>
+        <p>{{ .desc }}</p>
+        {{ with .why }}
+          <p class="why"><span>{{ $d.label | default "真实原因" }}</span>{{ . }}</p>
+        {{ end }}
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{- end -}}

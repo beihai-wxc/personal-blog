@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $titles := site.Params.taxonomyTitles | default dict -}}
+{{- $title := index $titles .Data.Plural | default .Title -}}
+<nav class="crumbs" aria-label="面包屑">
+  <a href="{{ "/" | relURL }}">首页</a>
+  <span>/</span>
+  <span>{{ $title }}</span>
+</nav>
+<section class="sec sec-col">
+  {{ partial "sec-title.html" (dict "id" "terms-title" "shape" 4 "color" "blue" "text" $title) }}
+  {{ with .Content }}<div class="meta">{{ . }}</div>{{ end }}
+  <ul class="terms">
+    {{ range $i, $term := .Data.Terms.ByCount }}
+      <li style="--c:var(--{{ index (slice "red" "yellow" "green" "pink" "blue") (mod $i 5) }})">
+        <a href="{{ $term.Page.RelPermalink }}">
+          <b>{{ $term.Page.LinkTitle }}</b>
+          <span>{{ $term.Count }}</span>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

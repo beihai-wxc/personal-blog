@@ -1,0 +1,23 @@
+{{- with hugo.Data.home.skills -}}
+{{- $s := . -}}
+<section class="sec sec-col" aria-labelledby="skills">
+  {{ partial "sec-title.html" (dict "id" "skills" "shape" 1 "color" "pink" "text" ($s.title | default "能力变化")) }}
+  <div class="skills">
+    <div class="sk sk-a">
+      <h3>{{ $s.start_label | default "年初" }}</h3>
+      <p>{{ $s.start }}</p>
+    </div>
+    <div class="sk-arrow" aria-hidden="true">
+      <svg viewBox="0 0 120 40">
+        <path d="M4 22c20-14 40 10 60-2s30-10 48-2" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M100 10l12 10-14 8" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="sk sk-b">
+      <h3>{{ $s.end_label | default "年末" }}</h3>
+      <p>{{ $s.end }}</p>
+    </div>
+  </div>
+  {{ with $s.missing }}<p class="missing">{{ . }}</p>{{ end }}
+</section>
+{{- end -}}

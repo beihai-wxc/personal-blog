@@ -1,0 +1,11 @@
+{{- /* 分类 → 颜色。按分类字母序分配固定颜色，保证列表页、统计区、文章页颜色一致 */ -}}
+{{- $name := . -}}
+{{- $colors := slice "yellow" "red" "blue" "green" "pink" -}}
+{{- $idx := -1 -}}
+{{- with site.Taxonomies.categories -}}
+  {{- range $i, $t := .Alphabetical -}}
+    {{- if eq $t.Page.LinkTitle $name -}}{{- $idx = $i -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if lt $idx 0 -}}{{- $idx = 0 -}}{{- end -}}
+{{- return (index $colors (mod $idx 5)) -}}

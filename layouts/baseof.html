@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "zh-cn" }}">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body>
+    {{ partial "bar.html" . }}
+    <main class="page" data-sticker-host>
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "foot.html" . }}
+    {{ partial "tray.html" . }}
+    {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+  </body>
+</html>

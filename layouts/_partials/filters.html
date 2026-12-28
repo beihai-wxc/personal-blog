@@ -1,0 +1,63 @@
+{{- /* 文章页的筛选器：分类 / 标签 / 归档（按月份）。参数：pages */ -}}
+{{- $pages := .pages -}}
+{{- $months := slice -}}
+{{- range $pages.GroupByDate "2006年1月" -}}
+  {{- $months = $months | append .Key -}}
+{{- end -}}
+<div class="filters" data-filter-root>
+  <p class="filter-reset" data-filter-reset hidden>
+    <a href="#">显示全部文章</a>
+  </p>
+
+  {{ with site.Taxonomies.categories }}
+    <div class="filter-group">
+      <h3>分类</h3>
+      <ul class="tally">
+        {{ range $term := .ByCount }}
+          <li>
+            <a href="{{ $term.Page.RelPermalink }}"
+               data-filter-type="cat"
+               data-filter-value="{{ $term.Page.LinkTitle }}"
+               aria-pressed="false">
+              <span class="dot" style="--c:var(--{{ partial "cat-color.html" $term.Page.LinkTitle }})"></span>
+              <span>{{ $term.Page.LinkTitle }}</span>
+              <b>{{ $term.Count }}</b>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ end }}
+
+  {{ with site.Taxonomies.tags }}
+    <div class="filter-group">
+      <h3>标签</h3>
+      <ul class="chips">
+        {{ range $term := .ByCount }}
+          <li>
+            <a href="{{ $term.Page.RelPermalink }}"
+               data-filter-type="tag"
+               data-filter-value="{{ $term.Page.LinkTitle }}"
+               aria-pressed="false">{{ $term.Page.LinkTitle }} <b>{{ $term.Count }}</b></a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ end }}
+
+  {{ with $months }}
+    <div class="filter-group">
+      <h3>归档</h3>
+      <ul class="chips">
+        {{ range $m := . }}
+          <li>
+            <a href="#"
+               data-filter-type="month"
+               data-filter-value="{{ $m }}"
+               aria-pressed="false">{{ $m }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ end }}
+</div>

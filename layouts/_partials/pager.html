@@ -1,0 +1,17 @@
+{{- /* 分页。参数：paginator */ -}}
+{{- $p := . -}}
+{{- if gt $p.TotalPages 1 -}}
+<nav class="pager" aria-label="分页">
+  {{ if $p.HasPrev }}
+    <a class="btn" href="{{ $p.Prev.URL }}">上一页</a>
+  {{ else }}
+    <span class="btn" aria-disabled="true">上一页</span>
+  {{ end }}
+  {{ if $p.HasNext }}
+    <a class="btn" href="{{ $p.Next.URL }}">下一页</a>
+  {{ else }}
+    <span class="btn" aria-disabled="true">下一页</span>
+  {{ end }}
+  <span class="pager-status">第 {{ $p.PageNumber }} / {{ $p.TotalPages }} 页</span>
+</nav>
+{{- end -}}

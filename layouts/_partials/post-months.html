@@ -1,0 +1,33 @@
+{{- /* 文章按月分组。参数：pages、filterable（是否输出筛选用的 data 属性） */ -}}
+{{- $pages := .pages -}}
+{{- $filterable := .filterable | default false -}}
+{{- if not $pages -}}
+  <p class="empty">还没有文章。在 <code>content/post/&lt;slug&gt;/index.md</code> 新建一篇，这里会按月份自动列出。</p>
+{{- else -}}
+  {{ range $pages.GroupByDate "2006年1月" }}
+    <div class="month"{{ if $filterable }} data-month="{{ .Key }}"{{ end }}>
+      <h3 class="month-tab">{{ .Key }}</h3>
+      <ul class="posts">
+        {{ range .Pages }}
+          {{ $cat := "" }}
+          {{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
+          {{ $cats := slice }}
+          {{ with .Params.categories }}
+            {{ if reflect.IsSlice . }}{{ $cats = . }}{{ else }}{{ $cats = slice . }}{{ end }}
+          {{ end }}
+          {{ $tags := slice }}
+          {{ with .Params.tags }}
+            {{ if reflect.IsSlice . }}{{ $tags = . }}{{ else }}{{ $tags = slice . }}{{ end }}
+          {{ end }}
+          <li{{ if $filterable }} data-post data-cats="{{ delimit $cats "|" }}" data-tags="{{ delimit $tags "|" }}"{{ end }}>
+            <a class="post" href="{{ .RelPermalink }}">
+              <span class="dot" style="--c:var(--{{ partial "cat-color.html" $cat }})"></span>
+              <span class="post-t">{{ .LinkTitle }}</span>
+              <span class="post-m">{{ with $cat }}{{ . }} · {{ end }}{{ .Date.Format "1月2日" }}</span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ end }}
+{{- end -}}

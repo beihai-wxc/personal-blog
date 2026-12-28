@@ -1,0 +1,18 @@
+{{- with hugo.Data.home.timeline -}}
+{{- $t := . -}}
+<section class="sec" aria-labelledby="timeline">
+  <div class="sec-side">
+    {{ partial "sec-title.html" (dict "id" "timeline" "shape" 3 "color" "yellow" "text" ($t.title | default "时间线")) }}
+  </div>
+  <div class="sec-main thread">
+    {{ range $i, $q := $t.items }}
+      <div class="q">
+        <h3 class="q-label" style="--c:var(--{{ index (slice "green" "pink" "blue" "red" "yellow") (mod $i 5) }})">{{ $q.q }}</h3>
+        <ul>
+          {{ range $q.items }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

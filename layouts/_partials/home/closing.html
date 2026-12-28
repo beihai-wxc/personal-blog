@@ -1,0 +1,10 @@
+{{- with hugo.Data.home.closing -}}
+{{- $c := . -}}
+<section class="closing" aria-label="收尾">
+  {{ partial "blob.html" (dict "shape" 4 "color" "yellow" "class" "close-blob") }}
+  <p class="retro">{{ $c.text }}</p>
+  {{ with $c.button_url }}
+    <a class="btn btn-solid" href="{{ . | relURL }}">{{ $c.button_text | default "全部文章" }}</a>
+  {{ end }}
+</section>
+{{- end -}}

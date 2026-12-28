@@ -3,6 +3,7 @@ title: 博客开张：先跑起来，再慢慢打磨
 description: 先把站点跑起来，再逐步补上域名、评论和更多教程内容。
 slug: hello-world
 date: 2026-12-28 19:40:00 +0800
+draft: true
 image: cover.jpg
 categories:
     - 随笔

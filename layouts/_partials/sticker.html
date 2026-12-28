@@ -1,0 +1,17 @@
+{{- /* 可拖动贴纸。参数：id / label / style / rot / delay */ -}}
+{{- $labels := dict
+  "laptop" "抱着电脑的小家伙"
+  "hand" "握铅笔的手"
+  "plane" "纸飞机"
+  "lens" "有眼睛的放大镜"
+  "rocket" "火箭"
+  "sprout" "小树苗"
+-}}
+{{- $id := .id -}}
+{{- $label := .label | default (index $labels $id) | default "贴纸" -}}
+{{- $rot := .rot | default 0 -}}
+{{- $delay := .delay | default 0 -}}
+{{- $css := printf "%s--r:%vdeg;--d:%vms" (.style | default "") $rot $delay | safeCSS -}}
+<div class="sticker" role="img" aria-label="{{ $label }}贴纸，可拖动" tabindex="0" style="{{ $css }}">
+  <div class="sticker-pop">{{ partial "sticker-art.html" (dict "id" $id) }}</div>
+</div>

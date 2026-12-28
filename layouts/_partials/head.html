@@ -1,0 +1,24 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $pageTitle := .Title -}}
+{{- if eq .Kind "taxonomy" -}}
+  {{- $titles := site.Params.taxonomyTitles | default dict -}}
+  {{- $pageTitle = index $titles .Data.Plural | default .Title -}}
+{{- end -}}
+{{- if eq .Kind "404" -}}{{- $pageTitle = "页面不存在" -}}{{- end -}}
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $pageTitle }} · {{ site.Title }}{{ end }}</title>
+{{ $desc := .Description | default site.Params.description }}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with site.Params.favicon }}
+  <link rel="icon" href="{{ . | relURL }}">
+{{ end }}
+{{ range .AlternativeOutputFormats }}
+  {{ if eq .Name "RSS" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{ end }}
+{{ end }}
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ template "_internal/opengraph.html" . }}
+{{ template "_internal/twitter_cards.html" . }}

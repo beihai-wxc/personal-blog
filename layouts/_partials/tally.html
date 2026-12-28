@@ -1,0 +1,16 @@
+{{- /* 分类统计列表（左侧栏） */ -}}
+{{- with site.Taxonomies.categories -}}
+  {{- if gt (len .) 0 -}}
+    <ul class="tally" id="columns" aria-label="分类统计">
+      {{ range $i, $term := .ByCount }}
+        <li>
+          <a href="{{ $term.Page.RelPermalink }}">
+            <span class="dot" style="--c:var(--{{ partial "cat-color.html" $term.Page.LinkTitle }})"></span>
+            <span>{{ $term.Page.LinkTitle }}</span>
+            <b>{{ $term.Count }}</b>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  {{- end -}}
+{{- end -}}

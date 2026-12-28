@@ -1,0 +1,7 @@
+{{- /* 文章目录 */ -}}
+{{- if and site.Params.article.toc (gt (len .Fragments.Headings) 0) -}}
+<div class="toc">
+  <h3>目录</h3>
+  {{ .TableOfContents }}
+</div>
+{{- end -}}

@@ -1,0 +1,30 @@
+{{- $h := hugo.Data.home.hero -}}
+{{- $big := $h.big -}}
+{{- if not $big -}}{{- $big = now.Format "2006" -}}{{- end -}}
+{{- $dots := $h.dots | default (slice "yellow" "blue" "red") -}}
+<section class="hero" aria-labelledby="hero-title">
+  {{ partial "blob.html" (dict "shape" 3 "color" "red" "class" "hb hb-red") }}
+  {{ partial "blob.html" (dict "shape" 1 "color" "green" "class" "hb hb-green") }}
+  {{ partial "blob.html" (dict "shape" 2 "color" "pink" "class" "hb hb-pink") }}
+  <h1 id="hero-title" class="sr">{{ site.Title }}</h1>
+  <div class="year" aria-hidden="true">
+    {{- range $i, $ch := (split $big "") -}}
+      {{- $blob := dict -}}
+      {{- range $h.blobs -}}
+        {{- if eq (int .index) $i -}}{{- $blob = . -}}{{- end -}}
+      {{- end -}}
+      <span class="dg">{{ $ch }}{{ with $blob }}<i style="background:var(--{{ .color }});width:{{ .w | default "52%" }};height:{{ .h | default "60%" }};top:{{ .top | default "22%" }};left:{{ .left | default "24%" }}"></i>{{ end }}</span>
+    {{- end -}}
+    {{- range $h.stickers -}}
+      {{ partial "sticker.html" (dict "id" .id "style" (printf "left:%s;top:%s;width:%s;" .left .top .width) "rot" .rot "delay" .delay) }}
+    {{- end -}}
+  </div>
+  {{- with $h.words -}}
+    <p class="words">
+      {{- range $i, $w := . -}}
+        {{- if and $i (gt (len $dots) 0) -}}<b style="background:var(--{{ index $dots (mod (sub $i 1) (len $dots)) }})"></b>{{- end -}}
+        <span>{{ $w }}</span>
+      {{- end -}}
+    </p>
+  {{- end -}}
+</section>

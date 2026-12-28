@@ -1,0 +1,38 @@
+# 站点级文案与开关，模板从这里读取。
+# 首页的叙事内容在 data/home.yaml。
+# 注意：后台保存后这个文件会被整体重写，注释会丢失。
+
+wordmark: cx的学习日常
+tagline: 占位：这里写一句站点简介
+description: cx的学习日常 —— 记录学习过程、笔记与实践（占位简介，可替换）
+since: 2026
+favicon: img/favicon.png
+avatar: img/avatar.png
+
+# 文章日期格式（Go 时间布局）
+dateFormat: 2006年1月2日
+
+# 首页与归档页默认统计的栏目
+mainSections:
+  - post
+
+sticker:
+  enabled: true
+  button: 加个贴纸
+
+article:
+  toc: true
+  readingTime: true
+  wordCount: true
+  showCover: true
+  showTags: true
+
+# 页脚只放站内链接与版权，不放外部联系方式
+footer:
+  note: ""
+  copyright: ""
+
+# 分类 / 标签列表页显示的标题（不填会显示 Hugo 默认的英文）
+taxonomyTitles:
+  categories: 分类
+  tags: 标签

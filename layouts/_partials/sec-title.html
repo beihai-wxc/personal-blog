@@ -1,0 +1,5 @@
+{{- /* 区块标题：文字前面垫一块手绘色块。参数：id / shape / color / text */ -}}
+<h2 class="title"{{ with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "blob.html" (dict "shape" (.shape | default 1) "color" (.color | default "yellow") "class" "title-blob") }}
+  <span>{{ .text }}</span>
+</h2>

@@ -1,0 +1,25 @@
+{{- if site.Params.sticker.enabled -}}
+{{- $labels := dict
+  "laptop" "抱着电脑的小家伙"
+  "hand" "握铅笔的手"
+  "plane" "纸飞机"
+  "lens" "有眼睛的放大镜"
+  "rocket" "火箭"
+  "sprout" "小树苗"
+-}}
+<dialog class="tray" data-sticker-tray aria-labelledby="tray-title">
+  <div class="tray-in" tabindex="-1">
+    <div class="tray-head">
+      <h2 id="tray-title">选一个贴纸</h2>
+      <button class="btn" type="button" data-sticker-close>关闭</button>
+    </div>
+    <div class="tray-grid">
+      {{ range $id := (slice "laptop" "hand" "plane" "lens" "rocket" "sprout") }}
+        <button class="tray-pick" type="button" data-sticker-pick="{{ $id }}" aria-label="{{ index $labels $id }}">
+          {{ partial "sticker-art.html" (dict "id" $id) }}
+        </button>
+      {{ end }}
+    </div>
+  </div>
+</dialog>
+{{- end -}}

@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{- $cat := "" -}}
+{{- with .Params.categories -}}{{- $cat = index . 0 -}}{{- end -}}
+{{- $cover := "" -}}
+{{- with .Params.image -}}
+  {{- $cover = strings.TrimPrefix "./" (strings.TrimPrefix "/" .) -}}
+{{- end -}}
+<article>
+  <header class="article-head">
+    <h1 class="article-title">{{ .Title }}</h1>
+    <div class="article-meta">
+      {{ with $cat }}
+        <span><span class="dot" style="--c:var(--{{ partial "cat-color.html" . }})"></span><b>{{ . }}</b></span>
+      {{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.dateFormat | default "2006年1月2日") }}</time>
+      {{ if site.Params.article.readingTime }}<span>阅读约 {{ .ReadingTime }} 分钟</span>{{ end }}
+      {{ if site.Params.article.wordCount }}<span>{{ .WordCount }} 字</span>{{ end }}
+    </div>
+    {{ if and site.Params.article.showCover $cover }}
+      {{ with .Resources.GetMatch $cover }}
+        <figure class="article-cover"><img src="{{ .RelPermalink }}" alt="{{ $.Title }}"></figure>
+      {{ end }}
+    {{ end }}
+    {{ with .Params.video }}
+      <div class="article-video">
+        <span class="article-video-label">视频</span>
+        <a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">观看视频</a>
+      </div>
+    {{ end }}
+  </header>
+
+  <section class="sec sec-noborder">
+    <div class="sec-side">
+      {{ partial "article/toc.html" . }}
+    </div>
+    <div class="sec-main">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+
+      {{ with .Params.files }}
+        <div class="article-files">
+          <h3>附件</h3>
+          <ul>
+            {{ range . }}
+              {{ $path := strings.TrimPrefix "./" (strings.TrimPrefix "/" .file) }}
+              {{ $res := $.Resources.GetMatch $path }}
+              <li>
+                <a href="{{ with $res }}{{ .RelPermalink }}{{ else }}{{ $path | relURL }}{{ end }}" download>
+                  {{ .name | default $path }}
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        </div>
+      {{ end }}
+
+      {{ if and site.Params.article.showTags .Params.tags }}
+        <div class="article-tags">
+          {{ range .Params.tags }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}
+        </div>
+      {{ end }}
+
+      {{ if or .PrevInSection .NextInSection }}
+        <nav class="article-nav" aria-label="上下篇文章">
+          {{ with .PrevInSection }}
+            <a class="prev" href="{{ .RelPermalink }}"><span>上一篇</span><b>{{ .LinkTitle }}</b></a>
+          {{ else }}<span></span>{{ end }}
+          {{ with .NextInSection }}
+            <a class="next" href="{{ .RelPermalink }}"><span>下一篇</span><b>{{ .LinkTitle }}</b></a>
+          {{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  </section>
+</article>
+{{ end }}

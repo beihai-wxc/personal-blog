@@ -1,0 +1,24 @@
+{{- $items := "" -}}
+{{- with hugo.Data.home.nums -}}{{- $items = .items -}}{{- end -}}
+{{- if not $items -}}
+  {{- $posts := where site.RegularPages "Section" "post" -}}
+  {{- $words := 0 -}}
+  {{- range $posts -}}{{- $words = add $words .WordCount -}}{{- end -}}
+  {{- $wordLabel := $words -}}
+  {{- if ge $words 10000 -}}{{- $wordLabel = printf "%dk" (div $words 1000) -}}{{- end -}}
+  {{- $items = slice
+      (dict "value" (len $posts) "label" "文章" "href" "#writing" "color" "yellow" "shape" 2)
+      (dict "value" (len site.Taxonomies.categories) "label" "分类" "href" "#columns" "color" "green" "shape" 3)
+      (dict "value" (len site.Taxonomies.tags) "label" "标签" "href" "/tags/" "color" "blue" "shape" 4)
+      (dict "value" $wordLabel "label" "总字数" "href" "#writing" "color" "pink" "shape" 1)
+  -}}
+{{- end -}}
+<div class="nums reveal" aria-label="站点数据">
+  {{ range $i, $it := $items }}
+    <a class="num pop" href="{{ $it.href }}" style="--d:{{ mul $i 120 }}ms">
+      {{ partial "blob.html" (dict "shape" ($it.shape | default 1) "color" ($it.color | default "yellow") "class" "num-blob") }}
+      <span class="num-n">{{ $it.value }}</span>
+      <span class="num-l">{{ $it.label }}</span>
+    </a>
+  {{ end }}
+</div>

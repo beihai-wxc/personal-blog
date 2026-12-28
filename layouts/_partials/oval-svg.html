@@ -1,0 +1,19 @@
+{{- /* 椭圆金句的 SVG：墨色椭圆 + 环形文字。
+       参数：w / h 画布，rx / ry 环形文字路径半径，frx / fry 椭圆半径，fs 字号，text 文字，id 路径 id */ -}}
+{{- $w := .w -}}
+{{- $h := .h -}}
+{{- $a := .rx -}}
+{{- $b := .ry -}}
+{{- $u := div $w 2 -}}
+{{- $d := div $h 2 -}}
+{{- $loop := printf "M%v %va%v %v 0 1 1 %v 0a%v %v 0 1 1 %v 0" (sub $u $a) $d $a $b (mul 2 $a) $a $b (mul -2 $a) -}}
+{{- $per := mul math.Pi (sub (mul 3 (add $a $b)) (math.Sqrt (mul (add (mul 3 $a) $b) (add $a (mul 3 $b))))) -}}
+<svg class="oval-svg" viewBox="0 0 {{ $w }} {{ $h }}" aria-hidden="true">
+  <defs>
+    <path id="{{ .id }}" d="{{ $loop }}{{ $loop }}"></path>
+  </defs>
+  <ellipse cx="{{ $u }}" cy="{{ $d }}" rx="{{ .frx }}" ry="{{ .fry }}" fill="var(--ink)"></ellipse>
+  <text class="ring-text" font-size="{{ .fs }}">
+    <textPath href="#{{ .id }}" textLength="{{ printf "%.2f" $per }}" lengthAdjust="spacing">{{ .text }}</textPath>
+  </text>
+</svg>
