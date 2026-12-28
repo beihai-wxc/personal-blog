@@ -1,6 +1,5 @@
-# 首页内容数据入口（可替换）
-# 注意：这个文件在后台保存后会被整体重写，注释会丢失；字段说明见 README「怎么填内容」。
-# 某个区块整段删掉，首页对应的区块会自动隐藏。
+# 首页内容（可在后台「首页内容」里改）
+# 注意：后台保存会重写这个文件，注释会丢失。
 # 颜色可填：red / yellow / green / pink / blue / orange；形状 shape 可填 1 ~ 5。
 
 hero:
@@ -54,159 +53,156 @@ hero:
 
 writing:
   title: 文章
-  meta: 占位：这里显示文章统计说明
+  meta: 第一批 4 篇：服务器部署与工具推荐
   limit: 0
 
 projects:
   title: 项目
   items:
-    - name: 项目名称 A
-      desc: 占位：一句话说明这个项目做了什么、解决什么问题。
-      role: 角色
-      period: 2026 –
-      url: "#"
+    - name: VedioDownloads
+      desc: 解析分享链接，下载视频的小工具。
+      role: 作者
+      period: 2026-03
+      url: https://github.com/beihai-wxc/VedioDownloads
       color: pink
       shape: 3
-    - name: 项目名称 B
-      desc: 占位：一句话说明这个项目做了什么、解决什么问题。
-      role: 角色
-      period: 2026 –
-      url: "#"
+    - name: AI-Home-Renovation-Planner-Agent
+      desc: 多智能体家装规划平台：分析房间照片、生成效果图、按预算做规划，内置 RAG 装修知识库。
+      role: 作者
+      period: 2026-03 – 2026-07
+      url: https://github.com/beihai-wxc/AI-Home-Renovation-Planner-Agent
       color: blue
       shape: 2
-    - name: 项目名称 C
-      desc: 占位：一句话说明这个项目做了什么、解决什么问题。
-      role: 角色
-      period: 2026 –
-      url: "#"
+    - name: LearnGenie
+      desc: AI 互动课堂生成系统：输入主题或资料，一键生成幻灯片、测验、互动实验和 PBL 项目的完整课堂。
+      role: 作者
+      period: 2026-04 – 2026-07
+      url: https://github.com/beihai-wxc/LearnGenie
       color: yellow
       shape: 1
 
 stats:
   title: 学习数据
-  meta: 占位：数据快照日期 2026-12-31
-  big: "000"
+  meta: 数据截至 2026-12-28
+  big: 2000+
   tags:
-    - big: 000 项
-      small: 占位标签说明
-    - big: 00 天
-      small: 占位标签说明
-    - big: 0 个
-      small: 占位标签说明
-    - big: 00%
-      small: 占位标签说明
-    - big: 00 小时
-      small: 占位标签说明
+    - big: "11408"
+      small: 备考的科目组合
+    - big: 365 天
+      small: 全年备考
+    - big: 4 篇
+      small: 服务器部署与工具教程
+    - big: 3 个
+      small: 开源项目
+    - big: 1 场
+      small: 考试
   ruler:
-    hot: 2月
+    hot: 12月
     streak: 8月
-    note: 占位：最忙的一天与最长连续记录
+    note: 最忙的月份是 12 月，最长连续学习在 8 月
 
 verdict:
   ring: "学习 · 记录 · 成长 · "
   repeat: 8
-  text: 这里放一句年度总结（占位文字，替换成你自己的话）
+  text: 全力考研的一年
 
 bubbles:
   title: 关键数字
   auto: false
   items:
-    - big: "00"
-      text: 占位：关键数字说明
+    - big: 2000+
+      text: 小时学习时长
       size: 1
-    - big: "00"
-      text: 占位：关键数字说明
+    - big: "11408"
+      text: 备考的科目组合
       size: 2
-    - big: "00"
-      text: 占位：关键数字说明
-      size: 3
-    - big: "00"
-      text: 占位：关键数字说明
-      size: 3
-    - big: "00"
-      text: 占位：关键数字说明
+    - big: "365"
+      text: 天，日复一日
       size: 2
-    - big: "00"
-      text: 占位：关键数字说明
+    - big: "12"
+      text: 个月，只做一件事
       size: 3
-    - big: "00"
-      text: 占位：关键数字说明
-      size: 2
+    - big: "4"
+      text: 篇服务器部署与工具教程
+      size: 3
+    - big: "3"
+      text: 个开源项目
+      size: 3
+    - big: "1"
+      text: 个目标：上岸
+      size: 3
 
 timeline:
   title: 时间线
   items:
     - q: Q1
       items:
-        - 占位：一月做了什么
-        - 占位：二月做了什么
-        - 占位：这一季度的关键节点
+        - 决定考 11408，定了目标院校
+        - 数学一和英语一从基础开始
+        - 做了第一个开源项目 VedioDownloads
     - q: Q2
       items:
-        - 占位：这一季度做了什么
-        - 占位：这一季度的关键节点
+        - 进入强化阶段，408 专业课系统过第一遍
+        - 英语真题开始精读
+        - LearnGenie 立项
     - q: Q3
       items:
-        - 占位：这一季度做了什么
-        - 占位：这一季度的关键节点
+        - 暑期全天投入，数学和 408 的刷题量上来
+        - 写了三篇部署与工具相关的教程
+        - 第一次完整模考
     - q: Q4
       items:
-        - 占位：这一季度做了什么
-        - 占位：这一季度的关键节点
+        - 进入冲刺，真题第二、三轮
+        - 查漏补缺，把弱项单拎出来
+        - 12 月走进考场
 
 top5:
   title: 精选文章 Top 5
-  items:
-    - title: 占位：精选标题一
-      desc: 占位：为什么这件事值得记一笔。
-    - title: 占位：精选标题二
-      desc: 占位：为什么这件事值得记一笔。
-    - title: 占位：精选标题三
-      desc: 占位：为什么这件事值得记一笔。
-    - title: 占位：精选标题四
-      desc: 占位：为什么这件事值得记一笔。
-    - title: 占位：精选标题五
-      desc: 占位：为什么这件事值得记一笔。
+  items: []
 
 dropped:
   title: 搁置的计划
   label: 真实原因
   items:
-    - title: 占位：计划名称
-      desc: 占位：原本想做什么、停在了哪里。
-      why: 占位：一句话说清真正的原因。
-    - title: 占位：计划名称
-      desc: 占位：原本想做什么、停在了哪里。
-      why: 占位：一句话说清真正的原因。
-    - title: 占位：计划名称
-      desc: 占位：原本想做什么、停在了哪里。
+    - title: CPA 反代
+      desc: 想用 CPA 反代搭一条稳定的访问通道。
+      why: 已经有更好的办法了，这条路没必要再走。
+    - title: 写小说
+      desc: 想把攒下来的素材写成长篇。
+      why: 和现在的规划不在一条线上。
+    - title: VPS 环境配置
+      desc: 想把自己的服务器环境从头配一遍。
+      why: 投入产出不划算，不值得再做了。
+    - title: 域名白嫖
+      desc: 想找个免费域名先用着。
+      why: 服务器在大陆，白嫖的域名没法备案。
 
 patterns:
   title: 反复出现的问题
   items:
-    - title: 占位：问题一
-      desc: 占位：这个问题是怎么反复出现的、可以怎么改。
-    - title: 占位：问题二
-      desc: 占位：这个问题是怎么反复出现的、可以怎么改。
-    - title: 占位：问题三
-      desc: 占位：这个问题是怎么反复出现的、可以怎么改。
+    - title: 开坑很快，收尾很慢
+      desc: 一年里开过不少坑：反代、小说、VPS、白嫖域名，最后都停在了半路；真正留下来的只有考研和三个开源项目。
+    - title: 主线和支线抢时间
+      desc: 备考是主线，项目和教程是支线。支线一多，主线就被挤；主线一紧，支线就先放下。
+    - title: 做完就放下
+      desc: 项目跑通、教程写完，就很少再回头维护，文档常常停在「能用」的状态。
 
 skills:
   title: 能力变化：年初 vs 年末
   start_label: 年初
-  start: 占位：年初的状态，一两句话。
+  start: 刚开始备考 11408，四门课都要从头捡起；写代码还停在「能跑就行」的阶段。
   end_label: 年末
-  end: 占位：年末的状态，一两句话。
-  missing: 占位：还缺什么、接下来补哪一块。
+  end: 四门课都过完一遍，真题反复刷；能把一个项目从零做出来，再拆成教程写清楚。
+  missing: 真正难的是把学到的东西用起来，还有复试这一关。
 
 notes:
   title: 3 notes for 2027
   items:
-    - 占位：计划一，写清「做到什么算完成」。
-    - 占位：计划二，写清「做到什么算完成」。
-    - 占位：计划三，写清「做到什么算完成」。
+    - 学技术。
+    - 准备考研复试。
+    - 保密。
 
 closing:
-  text: 占位：这里写一段收尾的话，可以是一年的回顾，也可以是接下来的方向。
+  text: 这一年没什么可歌可泣的：一个愤怒的普通人，把书读厚，把题刷薄，把脾气磨平，然后在冬天走进考场。
   button_text: 全部文章
-  button_url: /archives/
+  button_url: /post/

@@ -14,7 +14,7 @@
   {{ partial "sec-title.html" (dict "id" "keynums" "shape" 2 "color" "pink" "text" ($b.title | default "关键数字")) }}
   <div class="bubbles">
     {{ range $i, $it := $items }}
-      <div class="bub reveal-self s{{ $it.size | default 3 }}" style="--d:{{ mul (mod $i 3) 90 }}ms;background:var(--{{ index (slice "red" "green" "pink" "blue" "yellow" "red" "green") (mod $i 7) }})">
+      <div class="bub reveal-self s{{ $it.size | default 3 }}{{ if gt (len (printf "%v" $it.big)) 4 }} is-long{{ end }}" style="--d:{{ mul (mod $i 3) 90 }}ms;background:var(--{{ index (slice "red" "green" "pink" "blue" "yellow" "red" "green") (mod $i 7) }})">
         <span class="bub-n">{{ $it.big }}</span>
         <span class="bub-t">{{ $it.text }}</span>
       </div>

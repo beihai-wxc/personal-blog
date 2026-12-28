@@ -919,6 +919,13 @@ button {
 .s1 .bub-n {
   font-size: 120px;
 }
+/* 位数多的数字（如 2000+）缩小一号，避免撑出圆形 */
+.bub.is-long .bub-n {
+  font-size: 52px;
+}
+.s1.is-long .bub-n {
+  font-size: 92px;
+}
 .bub-t {
   display: block;
   width: 100%;
@@ -948,6 +955,12 @@ button {
   }
   .s1 .bub-n {
     font-size: 92px;
+  }
+  .bub.is-long .bub-n {
+    font-size: 36px;
+  }
+  .s1.is-long .bub-n {
+    font-size: 68px;
   }
   .bub-t {
     font-size: 13px;
@@ -1020,7 +1033,7 @@ button {
 /* ---------- 12. Top 5 ---------- */
 .top5 {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 32px;
   margin: 0;
 }

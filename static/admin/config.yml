@@ -74,7 +74,7 @@ collections:
         widget: select
         multiple: true
         default: [学习笔记]
-        options: [学习笔记, 实践记录, 读书笔记, 教程, 随笔]
+        options: [服务器部署, 工具推荐, 学习笔记, 实践记录, 读书笔记, 教程, 随笔]
         hint: 决定列表页圆点颜色；新增分类请在 static/admin/config.yml 的 options 里加一项
       - label: 标签
         name: tags
