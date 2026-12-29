@@ -117,16 +117,41 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\admin.ps1
 
 ### 线上登录（一次性配置，不需要域名）
 
-后台页面不能直接拿 GitHub 的密钥，所以需要一个中转把授权码换成令牌，用 Cloudflare Worker 的免费子域即可。
+后台页面不能直接拿 GitHub 的密钥，所以需要一个中转把授权码换成令牌。
+没配好时，后台页面顶部会有一条提示，点「登录」会跳到一个不存在的网址。
 
-1. 新建 GitHub OAuth App（Settings → Developer settings → OAuth Apps → New OAuth App）
-   - Homepage URL：`https://beihai-wxc.github.io/personal-blog/`
-   - Authorization callback URL：`https://<你的 Worker 名>.workers.dev/callback`
-2. 部署 Worker：把 `scripts/oauth-worker/worker.js` 粘贴到新建的 Worker，添加环境变量
-   `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`，绑定 `*.workers.dev` 子域。
-3. 把 `static/admin/config.yml` 里的 `base_url` 改成 Worker 地址，提交推送。
+**第 1 步：建 GitHub OAuth App**（1 分钟）
 
+打开 <https://github.com/settings/developers> → OAuth Apps → New OAuth App：
+
+| 字段 | 填什么 |
+| --- | --- |
+| Application name | 随意，例如 `cx的学习日常 后台` |
+| Homepage URL | `http://xccode.me/personal-blog/` |
+| Authorization callback URL | `https://<你的 Worker 名>.workers.dev/callback`（第 2 步部署完才知道，可以先填占位，部署后回来改） |
+
+建好后记下 **Client ID**，再点 **Generate a new client secret** 拿到 **Client secret**（只显示一次）。
+
+**第 2 步：部署中转**（2 分钟，免费，二选一）
+
+- **控制台粘贴**（不用装东西）：登录 <https://dash.cloudflare.com> → Workers & Pages → Create Worker →
+  把 `scripts/oauth-worker/worker.js` 全文粘贴进去 → Deploy；然后在「设置 → 变量和密钥」里加两个加密变量：
+  `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`。
+- **命令行**：`cd scripts\oauth-worker`，依次执行 `npx wrangler login`、
+  `npx wrangler secret put GITHUB_CLIENT_ID`、`npx wrangler secret put GITHUB_CLIENT_SECRET`、
+  `npx wrangler deploy`（配置在 `wrangler.toml`）。
+
+部署后 Worker 会有一个 `https://<名字>.workers.dev` 地址，确认第 1 步的 callback URL 和它一致（末尾是 `/callback`）。
+
+**第 3 步：把 Worker 地址写进配置**
+
+把 `static/admin/config.yml` 里的 `base_url` 改成 `https://<名字>.workers.dev`，提交推送。
+
+两个密钥只放在 Cloudflare 的环境变量里，不要写进仓库，也不要发给别人。
 只有对该仓库有写权限的 GitHub 账号能登录；仓库是公开的，但后台只能改这个仓库。
+
+> ⚠️ 现在站点还是 HTTP（`http://xccode.me/`）。在线后台会把 GitHub 令牌存在浏览器里，
+> 用 HTTP 访问有被截获的风险，建议先把站点切到 HTTPS（GitHub Pages 里给自定义域名开启 Enforce HTTPS）。
 
 ## 怎么填内容
 

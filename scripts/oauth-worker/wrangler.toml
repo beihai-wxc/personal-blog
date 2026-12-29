@@ -1,0 +1,10 @@
+name = "personal-blog-oauth"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 两个密钥用命令设置，不要写进文件：
+#   npx wrangler secret put GITHUB_CLIENT_ID
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+#
+# 或者不用命令行：在 Cloudflare 控制台新建 Worker，粘贴 worker.js，
+# 再在「设置 → 变量和密钥」里加上这两个变量。
