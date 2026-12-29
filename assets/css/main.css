@@ -30,6 +30,13 @@
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("../fonts/MaShanZheng-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --paper: #f2efe8;
@@ -1288,6 +1295,15 @@ button {
   font-weight: 700;
   line-height: 1.4;
 }
+/* 结尾那句话用书法字体；滚到这一段才启用，避免首屏多下载字体文件 */
+.closing.font-on .retro {
+  max-width: none;
+  font-family: "Ma Shan Zheng", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: clamp(44px, 7.5vw, 112px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
 .closing .btn {
   position: relative;
 }
@@ -1296,14 +1312,20 @@ button {
 .foot {
   display: grid;
   grid-template-columns: 1fr auto auto;
-  align-items: end;
-  gap: 32px;
-  padding: 48px var(--edge);
+  align-items: center;
+  gap: 24px;
+  padding: 14px var(--edge);
   color: var(--paper);
   background: var(--ink);
 }
+.foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
 .foot .meta {
-  margin-top: 8px;
+  margin-top: 0;
   color: #b8b3a8;
 }
 .foot-links {
@@ -1315,7 +1337,7 @@ button {
 .foot-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 36px;
 }
 .foot-links a:hover {
   text-decoration: underline;

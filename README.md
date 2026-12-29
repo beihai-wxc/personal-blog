@@ -10,7 +10,8 @@
 
 - Hugo `0.171.2`（extended，工具放在项目内 `.tools/`，不提交 Git）
 - 模板与样式全部在项目内（`layouts/` + `assets/`），**不依赖第三方主题**
-- 字体：Red Hat Display（SIL OFL 1.1，许可文本见 `static/fonts/OFL.txt`），中文回落到系统字体
+- 字体：Red Hat Display（SIL OFL 1.1，许可见 `static/fonts/OFL.txt`）；结尾那句话用 Ma Shan Zheng 毛笔体
+  （SIL OFL 1.1，裁剪到 3755 个常用字，许可见 `static/fonts/OFL-MaShanZheng.txt`，滚到结尾才加载）
 - 交互脚本：原生 JS，无框架、无外部依赖
 - 内容管理后台：Decap CMS 3.8.3（MIT，脚本本地化在 `static/admin/`，不依赖外部 CDN）
 
@@ -44,7 +45,7 @@ assets/css/main.css    全站样式
 assets/js/main.js      滚动揭示、贴纸拖拽、贴纸托盘、环形文字滚动
 static/admin/          内容管理后台（Decap CMS 脚本、配置、导入功能与第三方许可）
 static/fonts/          字体与许可
-static/img/            favicon、头像
+static/img/            站点图标（favicon.svg）与头像
 scripts/               本地开发 / 构建 / 本地后台脚本
 scripts/oauth-worker/  线上后台的 GitHub 登录中转（Cloudflare Worker）
 ```

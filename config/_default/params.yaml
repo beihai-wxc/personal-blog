@@ -3,10 +3,10 @@
 # 注意：后台保存后这个文件会被整体重写，注释会丢失。
 
 wordmark: cx的学习日常
-tagline: 占位：这里写一句站点简介
-description: cx的学习日常 —— 记录学习过程、笔记与实践（占位简介，可替换）
+tagline: 记录学习过程、笔记与实践
+description: cx的学习日常 —— 记录学习过程、笔记与实践
 since: 2026
-favicon: img/favicon.png
+favicon: img/favicon.svg
 avatar: img/avatar.png
 
 # 文章日期格式（Go 时间布局）

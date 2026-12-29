@@ -256,12 +256,36 @@
     apply();
   }
 
+  /* ---------- 6. 结尾那句话的书法字体：滚到这一段才加载 ---------- */
+  function initRetroFont() {
+    var el = document.querySelector(".closing");
+    if (!el) return;
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      el.classList.add("font-on");
+      return;
+    }
+
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          el.classList.add("font-on");
+          io.disconnect();
+        });
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(el);
+  }
+
   function init() {
     observeReveals();
     bindStickers();
     initTray();
     initRing();
     initFilters();
+    initRetroFont();
   }
 
   if (document.readyState === "loading") {
