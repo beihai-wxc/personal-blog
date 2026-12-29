@@ -8,7 +8,7 @@ backend:
   name: github
   repo: beihai-wxc/personal-blog
   branch: main
-  base_url: https://your-oauth-worker.workers.dev
+  base_url: https://cx-blog-oauth.ggggbond33.workers.dev
   auth_endpoint: auth
 
 # 本地编辑时走本地文件系统，不经过 GitHub
