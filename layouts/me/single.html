@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{- $projects := hugo.Data.home.projects | default dict -}}
+<article class="me">
+  <header class="me-head">
+    <div class="me-avatar">
+      {{ with site.Params.avatar }}
+        <img src="{{ . | relURL }}" alt="头像">
+      {{ else }}
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <path d="M104 26c38 2 66 30 66 68 0 42-28 78-70 78S30 138 30 96c0-40 32-72 74-70z" fill="var(--yellow)"/>
+          <circle cx="84" cy="88" r="7" fill="var(--ink)"/>
+          <circle cx="122" cy="88" r="7" fill="var(--ink)"/>
+          <path d="M90 110c8 7 18 7 26 0" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      {{ end }}
+    </div>
+    <div class="me-intro">
+      <h1 class="me-name">cx</h1>
+      {{ with .Description }}<p class="me-tag">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  <section class="sec sec-noborder">
+    <div class="sec-side">
+      {{ partial "sec-title.html" (dict "id" "me" "shape" 4 "color" "green" "text" .Title) }}
+    </div>
+    <div class="sec-main prose">
+      {{ .Content }}
+    </div>
+  </section>
+
+  {{ with $projects.items }}
+    <section class="sec sec-col">
+      {{ partial "sec-title.html" (dict "id" "me-projects" "shape" 3 "color" "blue" "text" "我做的项目") }}
+      <div class="projects">
+        {{ partial "projects-cards.html" . }}
+      </div>
+    </section>
+  {{ end }}
+
+  <section class="sec sec-col">
+    {{ partial "sec-title.html" (dict "id" "me-links" "shape" 1 "color" "yellow" "text" "在哪里能找到我") }}
+    <ul class="me-links">
+      <li><a href="https://github.com/beihai-wxc" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="{{ partial "url.html" "/index.xml" }}">RSS 订阅</a></li>
+    </ul>
+    <p class="meta">站内不放个人邮箱、社交账号和二维码。</p>
+  </section>
+</article>
+{{ end }}

@@ -38,14 +38,14 @@ config/_default/       站点配置、菜单、参数（菜单与参数是 YAML�
 data/home.yaml         首页各区块的文案与数据（主要填充入口，可在后台改）
 content/post/          文章（一篇一个目录，Markdown + 图片放一起）
 content/archives/      归档页
-content/about/         关于页
+content/me/             关于我页面（导航左侧按钮指向这里）
 layouts/               模板：baseof / home / single / list / taxonomy / 404
 layouts/_partials/     组件：导航、页脚、色块、贴纸、首页各区块
 assets/css/main.css    全站样式
 assets/js/main.js      滚动揭示、贴纸拖拽、贴纸托盘、环形文字滚动
 static/admin/          内容管理后台（Decap CMS 脚本、配置、导入功能与第三方许可）
 static/fonts/          字体与许可
-static/img/            站点图标（favicon.svg）与头像
+static/img/            站点图标（favicon.svg）
 scripts/               本地开发 / 构建 / 本地后台脚本
 scripts/oauth-worker/  线上后台的 GitHub 登录中转（Cloudflare Worker）
 ```
@@ -228,7 +228,7 @@ files:                  # 可选，附件
   `开源远程连接工具推荐`、`阿里云服务器部署指南`、`域名部署指南`、`个人网站-第一阶段方案`。
   发布日期取的是资料文件的修改时间，需要调整就在后台改。
 - 首页各区块文案在 `data/home.yaml`（后台「首页内容」），已按 2026 年备考和三个开源项目填好。
-- 关于页在 `content/about/index.md`。
+- 关于我页面在 `content/me/index.md`（旧地址 `/about/` 会自动跳转过来）。
 - 贴纸是手绘 SVG（`layouts/_partials/stickers/`），想换成自己的图就把同名文件放进 `assets/stickers/`
   （支持 `svg / png / webp / jpg`），模板会优先使用。
 - `content/post/post-template/` 是草稿模板，不会发布；原先基于 Hugo Stack 主题的两篇示例文章仍是

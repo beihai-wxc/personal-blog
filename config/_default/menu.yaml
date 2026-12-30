@@ -1,5 +1,6 @@
-# 顶部导航栏菜单：main = 顶部导航，footer = 页脚链接
+# 顶部导航栏菜单：main = 顶部导航（右侧），footer = 页脚链接
 # 归档、分类、标签不放导航，改在「文章」页面里作为筛选选项
+# 「关于我」是导航左侧的按钮，指向 /me/，不放在这里
 main:
   - name: 文章
     url: /post/
@@ -7,11 +8,8 @@ main:
   - name: 项目
     url: /projects/
     weight: 2
-  - name: 关于
-    url: /about/
-    weight: 3
 
-# 页脚只放站内地址（RSS / 归档 / 关于），不要放邮箱、社交账号等外部联系方式
+# 页脚只放站内地址（RSS / 归档 / 关于我），不要放邮箱、社交账号等外部联系方式
 footer:
   - name: RSS 订阅
     url: /index.xml
@@ -19,6 +17,6 @@ footer:
   - name: 归档
     url: /archives/
     weight: 2
-  - name: 关于
-    url: /about/
+  - name: 关于我
+    url: /me/
     weight: 3

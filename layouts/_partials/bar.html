@@ -1,5 +1,6 @@
 {{- $wordmark := site.Params.wordmark | default site.Title -}}
 <header class="bar">
+  <a class="btn bar-me" href="{{ partial "url.html" "/me/" }}">关于我</a>
   <a class="wordmark" href="{{ site.Home.RelPermalink }}">{{ $wordmark }}</a>
   <nav class="bar-nav" aria-label="主导航">
     {{ range site.Menus.main }}

@@ -115,12 +115,12 @@ collections:
         hint: 留空也能发布；用「导入文章文件」时正文会自动写入。段落之间要空一行——Markdown 模式下按一次回车只是换行、不会分段，想分段请按两次回车，或切到「富文本」模式按一次回车
 
   # ------------------------------------------------------------------ 关于页
-  - name: about
-    label: 关于页
+  - name: me
+    label: 关于我
     files:
-      - name: about
-        label: 关于
-        file: content/about/index.md
+      - name: me
+        label: 关于我
+        file: content/me/index.md
         format: yaml-frontmatter
         extension: md
         fields:

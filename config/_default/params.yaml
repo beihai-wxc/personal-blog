@@ -7,7 +7,7 @@ tagline: 记录学习过程、笔记与实践
 description: cx的学习日常 —— 记录学习过程、笔记与实践
 since: 2026
 favicon: img/favicon.svg
-avatar: img/avatar.png
+avatar: ""
 
 # 文章日期格式（Go 时间布局）
 dateFormat: 2006年1月2日

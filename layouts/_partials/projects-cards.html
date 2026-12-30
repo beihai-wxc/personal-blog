@@ -1,0 +1,18 @@
+{{- /* 项目卡片列表。参数：项目数组 */ -}}
+{{- range . -}}
+  {{- $item := . -}}
+  <article class="proj">
+    <div class="proj-head">
+      {{ partial "blob.html" (dict "shape" ($item.shape | default 1) "color" ($item.color | default "pink") "class" "proj-blob") }}
+      <h3>{{ $item.name }}</h3>
+    </div>
+    <p>{{ $item.desc }}</p>
+    <dl>
+      <dt>角色</dt>
+      <dd>{{ $item.role }}</dd>
+      <dt>时间</dt>
+      <dd>{{ $item.period }}</dd>
+    </dl>
+    {{ with $item.url }}<a class="btn btn-line" href="{{ partial "url.html" . }}">访问 {{ $item.name }}</a>{{ end }}
+  </article>
+{{- end -}}

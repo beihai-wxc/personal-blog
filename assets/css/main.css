@@ -163,16 +163,21 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   padding: 14px var(--edge);
   background: var(--paper);
   border-bottom: 1.5px solid var(--ink);
 }
 
+.bar-me {
+  justify-self: start;
+}
+
 .wordmark {
+  justify-self: center;
   margin: 0;
   font-size: 22px;
   font-weight: 700;
@@ -183,6 +188,7 @@ button {
 .bar-nav {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: clamp(12px, 2.4vw, 32px);
 }
 
@@ -1811,6 +1817,69 @@ button {
   max-width: 30ch;
   font-size: 20px;
   color: var(--soft);
+}
+
+/* ---------- 关于我 ---------- */
+.me-head {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 96px var(--edge) 0;
+}
+.me-avatar {
+  flex: none;
+  width: clamp(96px, 12vw, 168px);
+}
+.me-avatar img,
+.me-avatar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--ink);
+}
+.me-name {
+  margin: 0;
+  font-family: var(--fat);
+  font-size: clamp(48px, 7vw, 104px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.me-tag {
+  margin: 16px 0 0;
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--soft);
+}
+.me-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.me-links a {
+  display: inline-block;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+.me-links a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (width <= 700px) {
+  .me-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
 }
 
 /* ---------- 22. 动效 ---------- */
