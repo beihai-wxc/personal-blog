@@ -139,7 +139,7 @@ button {
   outline-offset: 3px;
 }
 
-.sr {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -923,14 +923,14 @@ button {
   line-height: 1;
   letter-spacing: -0.04em;
 }
-.s1 .bub-n {
+.bub.s1 .bub-n {
   font-size: 120px;
 }
 /* 位数多的数字（如 2000+）缩小一号，避免撑出圆形 */
 .bub.is-long .bub-n {
   font-size: 52px;
 }
-.s1.is-long .bub-n {
+.bub.s1.is-long .bub-n {
   font-size: 92px;
 }
 .bub-t {
@@ -941,7 +941,7 @@ button {
   line-height: 1.35;
   text-align: center;
 }
-.s1 .bub-t {
+.bub.s1 .bub-t {
   font-size: 18px;
 }
 @media (width <= 640px) {
@@ -960,13 +960,13 @@ button {
   .bub-n {
     font-size: 44px;
   }
-  .s1 .bub-n {
+  .bub.s1 .bub-n {
     font-size: 92px;
   }
   .bub.is-long .bub-n {
     font-size: 36px;
   }
-  .s1.is-long .bub-n {
+  .bub.s1.is-long .bub-n {
     font-size: 68px;
   }
   .bub-t {
@@ -1612,8 +1612,9 @@ button {
   overflow-x: auto;
   font-size: 15px;
   line-height: 1.6;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
 }
 .prose pre code {
   padding: 0;
@@ -1789,7 +1790,7 @@ button {
 }
 
 /* 404 */
-.nf {
+.notfound {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1797,7 +1798,7 @@ button {
   padding: 120px 20px 144px;
   text-align: center;
 }
-.nf-big {
+.notfound-big {
   font-family: var(--fat);
   font-size: clamp(120px, 26vw, 320px);
   font-weight: 900;
@@ -1806,7 +1807,7 @@ button {
   color: transparent;
   -webkit-text-stroke: 3px var(--ink);
 }
-.nf p {
+.notfound p {
   max-width: 30ch;
   font-size: 20px;
   color: var(--soft);

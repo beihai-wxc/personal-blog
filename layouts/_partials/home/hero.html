@@ -6,7 +6,7 @@
   {{ partial "blob.html" (dict "shape" 3 "color" "red" "class" "hb hb-red") }}
   {{ partial "blob.html" (dict "shape" 1 "color" "green" "class" "hb hb-green") }}
   {{ partial "blob.html" (dict "shape" 2 "color" "pink" "class" "hb hb-pink") }}
-  <h1 id="hero-title" class="sr">{{ site.Title }}</h1>
+  <h1 id="hero-title" class="sr-only">{{ site.Title }}</h1>
   <div class="year" aria-hidden="true">
     {{- range $i, $ch := (split $big "") -}}
       {{- $blob := dict -}}
