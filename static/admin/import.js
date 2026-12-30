@@ -212,6 +212,31 @@
     }, 700);
   }
 
+  /* 源文件里「每行一段、但段落之间没有空行」时补上空行。
+     Markdown 会把连续的行当成同一段，不补的话整篇会被渲染成一大段。
+     已经有空行、或内容里有 Markdown 结构（代码块、列表、标题、表格、引用）时不动。 */
+  function looksLikePlainText(text) {
+    return !/(^|\n)(```|~~~|[ \t]*[-*+][ \t]|[ \t]*\d+\.[ \t]|#{1,6}[ \t]|>|\|)/.test(text);
+  }
+
+  function normalizeParagraphs(body, isPlainText) {
+    if (!body) return body;
+    if (/\n[ \t]*\n/.test(body)) return body;
+
+    var lines = body
+      .split('\n')
+      .map(function (l) {
+        return l.replace(/^[ \t]+/, '').replace(/[ \t]+$/, '');
+      })
+      .filter(function (l) {
+        return l !== '';
+      });
+    if (lines.length < 2) return body;
+    if (!isPlainText && !looksLikePlainText(body)) return body;
+
+    return lines.join('\n\n');
+  }
+
   function applyImport(payload) {
     var parsed = splitFrontMatter(String(payload.text || '').replace(/\r\n/g, '\n'));
     var meta = parsed.meta;
@@ -238,6 +263,9 @@
     if (!title && payload.fileName) {
       title = payload.fileName.replace(/\.[^.]+$/, '');
     }
+
+    /* 段落之间补空行：源文件「每行一段但没有空行」时，不补会被渲染成一大段 */
+    body = normalizeParagraphs(body, payload.plainText);
 
     /* 简介：front matter → 第一段正文 */
     var desc = meta.description || '';
@@ -309,7 +337,7 @@
     if (ext === 'md' || ext === 'markdown' || ext === 'txt') {
       var r2 = new FileReader();
       r2.onload = function () {
-        applyImport({ text: String(r2.result || ''), fileName: name });
+        applyImport({ text: String(r2.result || ''), fileName: name, plainText: ext === 'txt' });
       };
       r2.onerror = function () {
         toast('读取文件失败');
