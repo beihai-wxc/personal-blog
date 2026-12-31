@@ -777,3 +777,77 @@ collections:
                 name: enabled
                 widget: boolean
                 default: false
+
+  # ------------------------------------------------------------------ 引用
+  - name: quote
+    label: 引用
+    label_singular: 引用
+    folder: content/quote
+    path: "{{slug}}/index"
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    # 新建时目录名 = 「网址后缀」字段
+    slug: "{{fields.slug}}"
+    slug_collision: reject
+    media_folder: "{{slug}}"
+    public_folder: ""
+    summary: "{{title}} · {{source}}"
+    fields:
+      - label: 原文标题
+        name: title
+        widget: string
+      - label: 网址后缀
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 只能用小写字母、数字和连字符]
+        hint: 决定网址 /q/网址后缀/，同时也是文章目录名
+      - label: 简介
+        name: description
+        widget: text
+        required: false
+        hint: 一句话说明这条引用收录了什么，用于搜索和分享卡片
+      - label: 来源
+        name: source
+        widget: string
+        hint: 作者 / 机构，例如「新华社」
+      - label: 原文链接
+        name: sourceUrl
+        widget: string
+        hint: 详情页会显示「查看原文」按钮
+      - label: 原文发布日期
+        name: publishedAt
+        widget: datetime
+        format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+      - label: 引用时间
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DD HH:mm:ss"
+        time_format: "HH:mm:ss"
+        picker_utc: false
+        hint: 列表按这个时间排序和分组
+      - label: 摘录
+        name: excerpt
+        widget: text
+        hint: 1–3 段。默认只放摘录 + 原文链接；全文只在原文是公开文件或明确授权时才放
+      - label: 授权说明
+        name: note
+        widget: string
+        required: false
+        hint: 例如「公开文件」「CC BY」
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        default: []
+      - label: 草稿
+        name: draft
+        widget: boolean
+        default: true
+        hint: 打开后不会出现在站点上
+      - label: 我的批注
+        name: body
+        widget: markdown
+        required: false

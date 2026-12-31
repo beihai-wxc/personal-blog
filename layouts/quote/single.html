@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $source := .Params.source | default "" -}}
+{{- $url := .Params.sourceUrl | default "" -}}
+<article class="quote">
+  <header class="article-head">
+    <span class="quote-badge quote-badge-lg" aria-label="引用">引</span>
+    <h1 class="article-title">{{ .Title }}</h1>
+    <div class="article-meta">
+      {{ with $source }}<span><b>来源</b> {{ . }}</span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">引用于 {{ .Date.Format (site.Params.dateFormat | default "2006年1月2日") }}</time>
+      {{ with .Params.publishedAt }}<span>原文发布于 {{ . }}</span>{{ end }}
+      {{ if site.Params.article.readingTime }}<span>阅读约 {{ .ReadingTime }} 分钟</span>{{ end }}
+    </div>
+    {{ with $url }}
+      <div class="quote-source">
+        <a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">查看原文</a>
+        {{ with $.Params.note }}<span class="quote-note">{{ . }}</span>{{ end }}
+      </div>
+    {{ end }}
+  </header>
+
+  <section class="sec sec-noborder">
+    <div class="sec-side">
+      {{ partial "article/toc.html" . }}
+    </div>
+    <div class="sec-main">
+      {{ with .Params.excerpt }}
+        <blockquote class="quote-excerpt">{{ . }}</blockquote>
+      {{ end }}
+
+      <div class="prose">
+        {{ .Content }}
+      </div>
+
+      {{ if and site.Params.article.showTags .Params.tags }}
+        <div class="article-tags">
+          {{ range .Params.tags }}<a href="{{ partial "url.html" (printf "/tags/%s/" (. | urlize)) }}">{{ . }}</a>{{ end }}
+        </div>
+      {{ end }}
+
+      {{ if or .PrevInSection .NextInSection }}
+        <nav class="article-nav" aria-label="上下篇引用">
+          {{ with .PrevInSection }}
+            <a class="prev" href="{{ .RelPermalink }}"><span>上一篇</span><b>{{ .LinkTitle }}</b></a>
+          {{ else }}<span></span>{{ end }}
+          {{ with .NextInSection }}
+            <a class="next" href="{{ .RelPermalink }}"><span>下一篇</span><b>{{ .LinkTitle }}</b></a>
+          {{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  </section>
+</article>
+{{ end }}

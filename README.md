@@ -76,6 +76,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\admin.ps1
 | 导航菜单 | 顶部导航与页脚链接 |
 | 公告 | 公告 / 祝福弹窗：标题、正文、类型、生效与失效日期、显示范围、延迟、优先级、开关 |
 | 彩蛋 | 节日特效：触发日期、允许随机播放的风格、时长、是否每年只播一次、开关 |
+| 引用 | 收录外部文章 / 公开文本：原文标题、来源、原文链接、原文发布日期、引用时间、摘录、授权说明、标签、批注 |
 
 发布日期留空即可：保存时自动写入当前时间（按 `config/_default/config.toml` 里的 `timeZone` 换算）。
 
@@ -125,6 +126,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\admin.ps1
 - 默认每年只播一次，播完自动停止，也可以点「关闭」；系统开启「减少动态效果」时不播。
 - 公告弹窗没关掉之前不会播，避免两个效果叠在一起。
 - 数据在 `data/effects.yaml`，后台「彩蛋」集合可以直接改。**农历节日的日期每年不同，启用前请核对。**
+
+### 引用文章
+
+- 收录外部文章或公开文本（例如新年贺词），和文章混排在月份分组里，但左边是「引」字方块、
+  右边显示「来源 · 引用日期」，一眼能分清是引用还是自己写的
+- 详情页：标题 → 来源 · 引用时间 · 原文发布日期 → 「查看原文」按钮 → 摘录 → 我的批注 → 标签
+- 网址是 `/q/网址后缀/`，在后台「引用」集合里新建；模板在 `content/quote/quote-template/`（草稿，不会发布）
+- **版权提醒**：默认只放摘录 + 原文链接；全文只在原文是公开文件或明确授权时才放
 
 ### 项目超过三个
 
@@ -251,7 +260,7 @@ files:                  # 可选，附件
 - 关于我页面在 `content/me/index.md`（旧地址 `/about/` 会自动跳转过来）。
 - 贴纸是手绘 SVG（`layouts/_partials/stickers/`），想换成自己的图就把同名文件放进 `assets/stickers/`
   （支持 `svg / png / webp / jpg`），模板会优先使用。
-- `content/post/post-template/` 是草稿模板，不会发布；原先基于 Hugo Stack 主题的两篇示例文章仍是
+- `content/post/post-template/` 和 `content/quote/quote-template/` 是草稿模板，不会发布；原先基于 Hugo Stack 主题的两篇示例文章仍是
   `draft: true`，需要时删掉这行即可恢复。
 
 ## 上线前

@@ -1,5 +1,5 @@
 {{- $w := hugo.Data.home.writing | default dict -}}
-{{- $posts := where site.RegularPages "Section" "post" -}}
+{{- $posts := where site.RegularPages "Section" "in" (slice "post" "quote") -}}
 {{- $limit := $w.limit | default 0 | int -}}
 {{- if gt $limit 0 -}}{{- $posts = first $limit $posts -}}{{- end -}}
 <section class="sec" aria-labelledby="writing">

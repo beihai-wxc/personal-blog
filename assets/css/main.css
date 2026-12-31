@@ -2068,3 +2068,53 @@ button {
     white-space: normal;
   }
 }
+
+/* ---------- 25. 引用文章 ---------- */
+.quote-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--paper);
+  background: var(--ink);
+}
+.quote-badge-lg {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.post-quote {
+  grid-template-columns: 22px 1fr auto;
+}
+.post-quote .quote-badge {
+  transform: translateY(1px);
+}
+.quote-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 24px 0 0;
+}
+.quote-note {
+  font-size: 14px;
+  color: var(--soft);
+}
+.quote-excerpt {
+  margin: 0 0 40px;
+  padding: 24px 28px;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.8;
+  white-space: pre-line;
+  background: var(--card);
+  border-left: 4px solid var(--ink);
+}
+@media (width <= 640px) {
+  .post-quote {
+    grid-template-columns: 22px 1fr;
+  }
+}

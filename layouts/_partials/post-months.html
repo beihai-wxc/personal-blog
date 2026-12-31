@@ -9,6 +9,7 @@
       <h3 class="month-tab">{{ .Key }}</h3>
       <ul class="posts">
         {{ range .Pages }}
+          {{ $isQuote := eq .Section "quote" }}
           {{ $cat := "" }}
           {{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
           {{ $cats := slice }}
@@ -20,10 +21,20 @@
             {{ if reflect.IsSlice . }}{{ $tags = . }}{{ else }}{{ $tags = slice . }}{{ end }}
           {{ end }}
           <li{{ if $filterable }} data-post data-cats="{{ delimit $cats "|" }}" data-tags="{{ delimit $tags "|" }}"{{ end }}>
-            <a class="post" href="{{ .RelPermalink }}">
-              <span class="dot" style="--c:var(--{{ partial "cat-color.html" $cat }})"></span>
+            <a class="post{{ if $isQuote }} post-quote{{ end }}" href="{{ .RelPermalink }}">
+              {{ if $isQuote }}
+                <span class="quote-badge" aria-label="引用">引</span>
+              {{ else }}
+                <span class="dot" style="--c:var(--{{ partial "cat-color.html" $cat }})"></span>
+              {{ end }}
               <span class="post-t">{{ .LinkTitle }}</span>
-              <span class="post-m">{{ with $cat }}{{ . }} · {{ end }}{{ .Date.Format "1月2日" }}</span>
+              <span class="post-m">
+                {{ if $isQuote }}
+                  {{ with .Params.source }}{{ . }} · {{ end }}{{ .Date.Format "1月2日" }}
+                {{ else }}
+                  {{ with $cat }}{{ . }} · {{ end }}{{ .Date.Format "1月2日" }}
+                {{ end }}
+              </span>
             </a>
           </li>
         {{ end }}
