@@ -1,0 +1,10 @@
+{{- /* 节日彩蛋：数据 + 画布 */ -}}
+{{- $items := hugo.Data.effects.items | default slice -}}
+{{- if $items -}}
+<script type="application/json" id="cx-effects">{{ $items | jsonify | safeJS }}</script>
+
+<div class="fx" id="cx-fx" hidden>
+  <canvas class="fx-canvas" data-fx-canvas></canvas>
+  <button class="btn fx-close" type="button" data-fx-close>关闭</button>
+</div>
+{{- end -}}

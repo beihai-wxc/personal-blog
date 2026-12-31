@@ -1,0 +1,58 @@
+# 节日与特殊日期彩蛋
+# 后台「彩蛋」集合可以直接改这个文件。
+# 规则：只在 date 当天（浏览器本地日期）触发，只在首页播放；
+#       once 为 true 时每年只播一次；播完自动停止，也可以手动关闭。
+#       styles 里列出的风格会随机选一个播放，可选值：
+#         fireworks 烟花 / confetti 彩带 / snow 雪花 / bubbles 气泡
+# 字段说明：
+#   id       唯一标识，用来记录「已播过」
+#   name     节日名（只在后台显示）
+#   date     触发日期（当天有效）
+#   styles   允许随机播放的风格
+#   duration 播放时长（秒）
+#   once     true = 每年只播一次；false = 当天每次访问都播
+#   enabled  总开关
+
+items:
+  - id: newyear-2027
+    name: 元旦
+    date: 2027-01-01
+    styles:
+      - fireworks
+      - confetti
+      - bubbles
+      - snow
+    duration: 7
+    once: true
+    enabled: true
+
+  # 下面几条的日期请自己核对后再打开（农历节日每年不同）
+  - id: spring-festival-2027
+    name: 春节
+    date: 2027-02-06
+    styles:
+      - fireworks
+      - confetti
+    duration: 7
+    once: true
+    enabled: false
+
+  - id: lantern-2027
+    name: 元宵
+    date: 2027-02-20
+    styles:
+      - fireworks
+      - bubbles
+    duration: 7
+    once: true
+    enabled: false
+
+  - id: national-day-2027
+    name: 国庆
+    date: 2027-10-01
+    styles:
+      - fireworks
+      - confetti
+    duration: 7
+    once: true
+    enabled: false

@@ -667,3 +667,113 @@ collections:
                 widget: number
                 value_type: int
                 default: 1
+
+  # ------------------------------------------------------------------ 公告
+  - name: announcements
+    label: 公告
+    files:
+      - name: announcements
+        label: 公告与祝福
+        file: data/announcements.yaml
+        fields:
+          - label: 公告列表
+            name: items
+            widget: list
+            fields:
+              - label: 唯一标识
+                name: id
+                widget: string
+                hint: 用来记录「已看过」，改名等于换了一条新公告
+              - label: 标题
+                name: title
+                widget: string
+              - label: 正文
+                name: body
+                widget: text
+                hint: 纯文本，换行会保留
+              - label: 类型
+                name: type
+                widget: select
+                options: [公告, 祝福]
+                default: 公告
+              - label: 生效日期
+                name: startAt
+                widget: datetime
+                format: "YYYY-MM-DD"
+                time_format: false
+              - label: 失效日期
+                name: endAt
+                widget: datetime
+                format: "YYYY-MM-DD"
+                time_format: false
+              - label: 显示范围
+                name: showOn
+                widget: select
+                options: [home, all]
+                default: home
+                hint: home = 只在首页；all = 全站
+              - label: 延迟秒数
+                name: delay
+                widget: number
+                value_type: float
+                default: 1.5
+              - label: 允许关闭
+                name: dismissible
+                widget: boolean
+                default: true
+              - label: 优先级
+                name: priority
+                widget: number
+                value_type: int
+                default: 10
+                hint: 多条同时生效时，数字大的先显示
+              - label: 启用
+                name: enabled
+                widget: boolean
+                default: false
+
+  # ------------------------------------------------------------------ 彩蛋
+  - name: effects
+    label: 彩蛋
+    files:
+      - name: effects
+        label: 节日彩蛋
+        file: data/effects.yaml
+        fields:
+          - label: 彩蛋列表
+            name: items
+            widget: list
+            fields:
+              - label: 唯一标识
+                name: id
+                widget: string
+                hint: 用来记录「已播过」，改名等于换了一个新彩蛋
+              - label: 节日名
+                name: name
+                widget: string
+              - label: 触发日期
+                name: date
+                widget: datetime
+                format: "YYYY-MM-DD"
+                time_format: false
+                hint: 只在当天触发，只在首页播放
+              - label: 允许的风格
+                name: styles
+                widget: select
+                multiple: true
+                options: [fireworks, confetti, snow, bubbles]
+                default: [fireworks]
+                hint: 填多个时随机播放其中一个
+              - label: 播放时长（秒）
+                name: duration
+                widget: number
+                value_type: int
+                default: 7
+              - label: 每年只播一次
+                name: once
+                widget: boolean
+                default: true
+              - label: 启用
+                name: enabled
+                widget: boolean
+                default: false

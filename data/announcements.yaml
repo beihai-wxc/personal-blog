@@ -1,0 +1,31 @@
+# 公告 / 祝福弹窗
+# 后台「公告」集合可以直接改这个文件。
+# 规则：enabled 为 true、在生效日期内、且当前页面符合 showOn 时才会出现；
+#       每条公告只弹一次（浏览器本地记录），关闭后会在首页顶部以滑动条的形式继续展示。
+# 字段说明：
+#   id          唯一标识，用来记录「已看过」，改名等于换了一条新公告
+#   title       标题
+#   body        正文，纯文本，换行会保留
+#   type        公告 / 祝福（只影响左上角的标签文字）
+#   startAt     生效日期（含当天）
+#   endAt       失效日期（含当天）
+#   showOn      home = 只在首页；all = 全站
+#   delay       打开页面后延迟几秒出现
+#   dismissible 是否允许关闭
+#   priority    多条同时生效时，数字大的先显示
+#   enabled     总开关
+
+items:
+  - id: sample-notice
+    title: 这里填公告标题
+    body: |
+      这里填公告正文，可以换行。
+      内容填好之后，把 enabled 改成 true 才会对外显示。
+    type: 公告
+    startAt: 2027-01-01
+    endAt: 2027-12-31
+    showOn: home
+    delay: 1.5
+    dismissible: true
+    priority: 10
+    enabled: false

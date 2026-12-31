@@ -3,14 +3,20 @@
   <head>
     {{ partial "head.html" . }}
   </head>
-  <body>
+  <body data-home="{{ if .IsHome }}1{{ else }}0{{ end }}">
     {{ partial "bar.html" . }}
     <main class="page" data-sticker-host>
       {{ block "main" . }}{{ end }}
     </main>
     {{ partial "foot.html" . }}
     {{ partial "tray.html" . }}
+    {{ partial "announcements.html" . }}
+    {{ partial "effects.html" . }}
     {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
     <script src="{{ $js.RelPermalink }}" defer></script>
+    {{ $ann := resources.Get "js/announcements.js" | minify | fingerprint }}
+    <script src="{{ $ann.RelPermalink }}" defer></script>
+    {{ $fx := resources.Get "js/effects.js" | minify | fingerprint }}
+    <script src="{{ $fx.RelPermalink }}" defer></script>
   </body>
 </html>

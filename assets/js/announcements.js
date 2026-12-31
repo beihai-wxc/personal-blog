@@ -1,0 +1,162 @@
+/* 公告 / 祝福弹窗
+   - 数据来自 data/announcements.yaml（由页面里的 JSON 脚本块传入）
+   - 只显示「已启用 + 在生效期内 + 符合显示范围」里优先级最高的一条
+   - 每条公告只弹一次；关闭后在首页顶部以滑动条的形式继续展示
+   - 关闭方式：按钮、点遮罩、ESC；滑动条点一下可以重新打开弹窗 */
+(function () {
+  'use strict';
+
+  var dataEl = document.getElementById('cx-announcements');
+  var dialog = document.getElementById('cx-notice');
+  var bar = document.getElementById('cx-notice-bar');
+  if (!dataEl || !dialog || !bar) return;
+
+  var items;
+  try {
+    items = JSON.parse(dataEl.textContent || '[]');
+  } catch (e) {
+    return;
+  }
+  if (!Array.isArray(items) || !items.length) return;
+
+  var isHome = document.body.getAttribute('data-home') === '1';
+
+  function pad(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function key(id) {
+    return 'cx-notice-' + id;
+  }
+
+  function seen(id) {
+    try {
+      return localStorage.getItem(key(id)) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function mark(id) {
+    try {
+      localStorage.setItem(key(id), '1');
+    } catch (e) {
+      /* 隐私模式下可能写不进去，忽略 */
+    }
+  }
+
+  function pickActive() {
+    var t = today();
+    return items
+      .filter(function (it) {
+        if (!it || !it.enabled) return false;
+        if (it.showOn === 'home' && !isHome) return false;
+        var s = String(it.startAt || '').slice(0, 10);
+        var e = String(it.endAt || '').slice(0, 10);
+        if (s && t < s) return false;
+        if (e && t > e) return false;
+        return true;
+      })
+      .sort(function (a, b) {
+        return (b.priority || 0) - (a.priority || 0);
+      });
+  }
+
+  var list = pickActive();
+  if (!list.length) return;
+  var current = list[0];
+  var dismissible = current.dismissible !== false;
+
+  /* ---------- 填充内容 ---------- */
+  var typeEl = dialog.querySelector('[data-notice-type]');
+  var titleEl = dialog.querySelector('[data-notice-title]');
+  var bodyEl = dialog.querySelector('[data-notice-body]');
+  var barTypeEl = bar.querySelector('[data-notice-bar-type]');
+  var barTextEl = bar.querySelector('[data-notice-bar-text]');
+  var closeBtn = dialog.querySelector('[data-notice-close]');
+
+  typeEl.textContent = current.type || '公告';
+  titleEl.textContent = current.title || '';
+  bodyEl.textContent = current.body || '';
+  barTypeEl.textContent = current.type || '公告';
+  barTextEl.textContent =
+    (current.title ? current.title + '：' : '') + String(current.body || '').replace(/\s+/g, ' ');
+
+  if (!dismissible) closeBtn.hidden = true;
+
+  /* ---------- 顶部滑动条 ---------- */
+  function showBar() {
+    if (!isHome || !dismissible) return;
+    bar.hidden = false;
+    requestAnimationFrame(function () {
+      bar.classList.add('is-on');
+    });
+
+    // 文字比容器宽时，复制一份做无缝滚动
+    var track = bar.querySelector('.notice-bar-track');
+    var run = bar.querySelector('.notice-bar-run');
+    if (barTextEl.scrollWidth > track.clientWidth && !run.querySelector('[data-clone]')) {
+      var clone = barTextEl.cloneNode(true);
+      clone.setAttribute('data-clone', '1');
+      clone.setAttribute('aria-hidden', 'true');
+      run.appendChild(clone);
+      bar.classList.add('is-marquee');
+    }
+  }
+
+  function hideBar() {
+    bar.classList.remove('is-on');
+    setTimeout(function () {
+      bar.hidden = true;
+    }, 320);
+  }
+
+  /* ---------- 弹窗 ---------- */
+  function open() {
+    if (dialog.showModal) dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  function close() {
+    if (dialog.close) dialog.close();
+    else dialog.removeAttribute('open');
+  }
+
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog && dismissible) close();
+  });
+
+  dialog.addEventListener('close', function () {
+    mark(current.id);
+    showBar();
+    if (window.CX_NOTICE) window.CX_NOTICE.done = true;
+  });
+
+  closeBtn.addEventListener('click', close);
+
+  bar.querySelector('[data-notice-bar-open]').addEventListener('click', open);
+  bar.querySelector('[data-notice-bar-close]').addEventListener('click', function () {
+    mark(current.id + '-bar');
+    hideBar();
+  });
+
+  /* ---------- 出现时机 ---------- */
+  // 给彩蛋脚本用：有弹窗要弹时先别播，等关闭后再放
+  window.CX_NOTICE = { pending: false, done: true };
+
+  if (seen(current.id + '-bar')) return;
+
+  if (seen(current.id)) {
+    showBar();
+    return;
+  }
+
+  window.CX_NOTICE = { pending: true, done: false };
+
+  setTimeout(open, Math.max(0, (current.delay || 0) * 1000));
+})();
