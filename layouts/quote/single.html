@@ -9,7 +9,7 @@
       {{ with $source }}<span><b>来源</b> {{ . }}</span>{{ end }}
       <time datetime="{{ .Date.Format "2006-01-02" }}">引用于 {{ .Date.Format (site.Params.dateFormat | default "2006年1月2日") }}</time>
       {{ with .Params.publishedAt }}<span>原文发布于 {{ . }}</span>{{ end }}
-      {{ if site.Params.article.readingTime }}<span>阅读约 {{ .ReadingTime }} 分钟</span>{{ end }}
+      {{ if and site.Params.article.readingTime (gt .ReadingTime 0) }}<span>阅读约 {{ .ReadingTime }} 分钟</span>{{ end }}
     </div>
     {{ with $url }}
       <div class="quote-source">

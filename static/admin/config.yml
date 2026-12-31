@@ -845,7 +845,7 @@ collections:
       - label: 草稿
         name: draft
         widget: boolean
-        default: true
+        default: false
         hint: 打开后不会出现在站点上
       - label: 我的批注
         name: body
