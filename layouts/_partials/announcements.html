@@ -5,12 +5,18 @@
 
 <dialog class="notice" id="cx-notice" aria-labelledby="cx-notice-title">
   <div class="notice-in" tabindex="-1">
+    {{ partial "blob.html" (dict "shape" 1 "color" "yellow" "class" "notice-blob notice-blob-a") }}
+    {{ partial "blob.html" (dict "shape" 4 "color" "pink" "class" "notice-blob notice-blob-b") }}
     <div class="notice-head">
       <span class="notice-tag" data-notice-type></span>
       <button class="btn notice-close" type="button" data-notice-close>关闭</button>
     </div>
-    <h2 id="cx-notice-title" data-notice-title></h2>
+    <h2 class="notice-title" id="cx-notice-title">
+      {{ partial "blob.html" (dict "shape" 5 "color" "yellow" "class" "notice-title-blob") }}
+      <span data-notice-title></span>
+    </h2>
     <div class="notice-body" data-notice-body></div>
+    <span class="notice-sticker" aria-hidden="true">{{ partial "sticker-art.html" (dict "id" "sprout") }}</span>
   </div>
 </dialog>
 
