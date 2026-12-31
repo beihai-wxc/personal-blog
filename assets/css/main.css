@@ -2028,7 +2028,7 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(720px, 100vw - 32px);
+  width: min(1000px, 100vw - 32px);
   padding: 10px 12px 10px 14px;
   color: var(--ink);
   background: var(--paper);
