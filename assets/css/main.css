@@ -37,6 +37,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "ZCOOL QingKe HuangYou";
+  src: url("../fonts/ZCOOLQingKeHuangYou-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --paper: #f2efe8;
@@ -1914,8 +1921,9 @@ button {
 /* ---------- 23. 公告弹窗与顶部滑动条 ---------- */
 .notice {
   width: min(560px, 100vw - 32px);
-  max-height: 84vh;
+  max-height: 92vh;
   padding: 0;
+  font-family: "ZCOOL QingKe HuangYou", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: var(--card);
   border: 2px solid var(--ink);
@@ -1939,10 +1947,17 @@ button {
 }
 .notice-in {
   position: relative;
-  max-height: calc(84vh - 4px);
-  padding: 32px 32px 44px;
+  max-height: calc(92vh - 4px);
+  padding: 28px 30px 36px;
   overflow: hidden auto;
   outline: none;
+}
+.notice-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 .notice-blob {
   z-index: 0;
@@ -1999,7 +2014,7 @@ button {
 }
 .notice-body {
   font-size: 18px;
-  line-height: 1.85;
+  line-height: 1.7;
   white-space: pre-line;
 }
 .notice-sticker {

@@ -122,6 +122,19 @@
     else dialog.setAttribute('open', '');
   }
 
+  // 等展示字体就绪再开，避免先显示系统字体再跳一下（最多等 1.2 秒）
+  function openWhenFontReady() {
+    if (!document.fonts || !document.fonts.load) return open();
+    var done = false;
+    var go = function () {
+      if (done) return;
+      done = true;
+      open();
+    };
+    setTimeout(go, 1200);
+    document.fonts.load('18px "ZCOOL QingKe HuangYou"', '新年快乐').then(go, go);
+  }
+
   function close() {
     if (dialog.close) dialog.close();
     else dialog.removeAttribute('open');
@@ -158,5 +171,5 @@
 
   window.CX_NOTICE = { pending: true, done: false };
 
-  setTimeout(open, Math.max(0, (current.delay || 0) * 1000));
+  setTimeout(openWhenFontReady, Math.max(0, (current.delay || 0) * 1000));
 })();
