@@ -1924,7 +1924,7 @@ button {
 /* ---------- 23. 公告弹窗与顶部滑动条 ---------- */
 .notice {
   width: min(560px, 100vw - 32px);
-  max-height: 92vh;
+  max-height: 96vh;
   padding: 0;
   font-family: "ZCOOL QingKe HuangYou", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   color: var(--ink);
@@ -1950,7 +1950,7 @@ button {
 }
 .notice-in {
   position: relative;
-  max-height: calc(92vh - 4px);
+  max-height: calc(96vh - 4px);
   padding: 28px 30px 36px;
   overflow: hidden auto;
   outline: none;
@@ -2016,8 +2016,9 @@ button {
   left: -0.4em;
 }
 .notice-body {
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 21px;
+  line-height: 1.75;
+  text-align: center;
   white-space: pre-line;
 }
 .notice-sticker {
@@ -2041,8 +2042,12 @@ button {
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin-top: 28px;
+}
+.notice-foot .btn {
+  font-size: 15px;
 }
 .btn-ghost {
   font-weight: 400;
