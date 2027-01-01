@@ -751,6 +751,11 @@ collections:
               - label: 节日名
                 name: name
                 widget: string
+              - label: 屏幕中间的大字
+                name: greeting
+                widget: string
+                required: false
+                hint: 彩蛋播放时显示在屏幕正中，例如「2027 新年快乐」；留空则显示节日名
               - label: 触发日期
                 name: date
                 widget: datetime

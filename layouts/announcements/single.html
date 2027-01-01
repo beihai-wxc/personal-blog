@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $items := hugo.Data.announcements.items | default slice -}}
+{{- $today := now.Format "2006-01-02" -}}
+<nav class="crumbs" aria-label="面包屑">
+  <a href="{{ site.Home.RelPermalink }}">首页</a>
+  <span>/</span>
+  <span>{{ .Title }}</span>
+</nav>
+<section class="sec sec-col">
+  {{ partial "sec-title.html" (dict "id" "announcements" "shape" 3 "color" "blue" "text" .Title) }}
+  {{ with .Content }}<div class="meta">{{ . }}</div>{{ end }}
+
+  {{ if not $items }}
+    <p class="empty">还没有公告。在后台「公告」集合里新建一条。</p>
+  {{ else }}
+    <ul class="notice-list">
+      {{ range $items }}
+        {{- $start := "" -}}
+        {{- with .startAt -}}{{- $start = substr (printf "%v" .) 0 10 -}}{{- end -}}
+        {{- $end := "" -}}
+        {{- with .endAt -}}{{- $end = substr (printf "%v" .) 0 10 -}}{{- end -}}
+        {{- $state := "未启用" -}}
+        {{- if .enabled -}}
+          {{- if and (or (eq $start "") (le $start $today)) (or (eq $end "") (ge $end $today)) -}}
+            {{- $state = "生效中" -}}
+          {{- else if and (ne $end "") (lt $end $today) -}}
+            {{- $state = "已过期" -}}
+          {{- else -}}
+            {{- $state = "未到生效日期" -}}
+          {{- end -}}
+        {{- end -}}
+        <li class="notice-item">
+          <div class="notice-item-head">
+            <span class="notice-tag">{{ .type | default "公告" }}</span>
+            {{ with $start }}
+              <span class="notice-item-date">{{ . }}{{ with $end }} ~ {{ . }}{{ end }}</span>
+            {{ end }}
+            <span class="notice-item-state{{ if eq $state "生效中" }} is-on{{ end }}">{{ $state }}</span>
+          </div>
+          <h3>{{ .title }}</h3>
+          <div class="notice-item-body">{{ .body }}</div>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</section>
+{{ end }}

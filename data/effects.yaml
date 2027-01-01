@@ -1,6 +1,7 @@
 items:
   - id: newyear-2027
     name: 元旦
+    greeting: 2027 新年快乐
     date: 2027-01-01
     styles:
       - fireworks
@@ -12,6 +13,7 @@ items:
     enabled: true
   - id: spring-festival-2027
     name: 春节
+    greeting: 新春快乐
     date: 2027-02-06
     styles:
       - fireworks
@@ -21,6 +23,7 @@ items:
     enabled: true
   - id: lantern-2027
     name: 元宵
+    greeting: 元宵喜乐
     date: 2027-02-20
     styles:
       - fireworks
@@ -30,6 +33,7 @@ items:
     enabled: true
   - id: national-day-2027
     name: 国庆
+    greeting: 国庆快乐
     date: 2027-10-01
     styles:
       - fireworks

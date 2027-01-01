@@ -47,8 +47,10 @@
   }
   if (!hit) return;
 
+  // 网址带 ?fx=1 时强制播放（调试、演示用）
+  var force = /[?&]fx=1\b/.test(location.search);
   var key = 'cx-fx-' + hit.id + '-' + new Date().getFullYear();
-  if (hit.once !== false) {
+  if (!force && hit.once !== false) {
     try {
       if (localStorage.getItem(key) === '1') return;
       localStorage.setItem(key, '1');
@@ -102,10 +104,10 @@
         this.timer = 0;
         var cx = rnd(W * 0.15, W * 0.85);
         var cy = rnd(H * 0.12, H * 0.5);
-        var n = mobile ? 26 : 46;
+        var n = mobile ? 40 : 80;
         for (var i = 0; i < n; i++) {
           var a = (Math.PI * 2 * i) / n + rnd(-0.12, 0.12);
-          var v = rnd(2, 6.5);
+          var v = rnd(2.5, 8);
           particles.push({
             x: cx,
             y: cy,
@@ -114,7 +116,7 @@
             g: 0.055,
             life: 1,
             decay: rnd(0.008, 0.017),
-            size: rnd(4, 8),
+            size: rnd(6, 13),
             color: pick(),
             shape: 'dot'
           });
@@ -125,7 +127,7 @@
     // 彩带：方块从上方飘落并翻转
     confetti: {
       init: function () {
-        var n = mobile ? 70 : 160;
+        var n = mobile ? 110 : 240;
         for (var i = 0; i < n; i++) {
           particles.push({
             x: rnd(0, W),
@@ -135,7 +137,7 @@
             g: 0.015,
             life: 1,
             decay: 0,
-            size: rnd(8, 14),
+            size: rnd(10, 20),
             color: pick(),
             shape: 'rect',
             rot: rnd(0, 6.28),
@@ -151,7 +153,7 @@
     // 雪花：小圆点缓缓飘落并左右摆动
     snow: {
       init: function () {
-        var n = mobile ? 60 : 130;
+        var n = mobile ? 90 : 200;
         for (var i = 0; i < n; i++) {
           particles.push({
             x: rnd(0, W),
@@ -161,7 +163,7 @@
             g: 0,
             life: 1,
             decay: 0,
-            size: rnd(4, 9),
+            size: rnd(6, 13),
             color: i % 3 === 0 ? '#4f8fd8' : i % 3 === 1 ? '#ec93a8' : '#161513',
             shape: 'dot',
             sway: rnd(0, 6.28),
@@ -175,7 +177,7 @@
     // 气泡：空心圆从下往上飘
     bubbles: {
       init: function () {
-        var n = mobile ? 24 : 50;
+        var n = mobile ? 36 : 80;
         for (var i = 0; i < n; i++) {
           particles.push({
             x: rnd(0, W),
@@ -185,7 +187,7 @@
             g: 0,
             life: 1,
             decay: 0,
-            size: rnd(16, 48),
+            size: rnd(20, 60),
             color: pick(),
             shape: 'ring',
             sway: rnd(0, 6.28),
@@ -198,6 +200,9 @@
   };
 
   var style = STYLES[name] || STYLES.fireworks;
+
+  var greetingEl = root.querySelector('[data-fx-greeting]');
+  if (greetingEl) greetingEl.textContent = hit.greeting || hit.name || '';
 
   /* ---------- 4. 播放 ---------- */
   var raf = 0;
