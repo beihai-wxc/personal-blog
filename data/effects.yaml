@@ -9,7 +9,7 @@ items:
       - bubbles
       - snow
     duration: 7
-    once: true
+    once: false
     enabled: true
   - id: spring-festival-2027
     name: 春节
@@ -19,7 +19,7 @@ items:
       - fireworks
       - confetti
     duration: 7
-    once: true
+    once: false
     enabled: true
   - id: lantern-2027
     name: 元宵
@@ -29,7 +29,7 @@ items:
       - fireworks
       - bubbles
     duration: 7
-    once: true
+    once: false
     enabled: true
   - id: national-day-2027
     name: 国庆
@@ -39,5 +39,5 @@ items:
       - fireworks
       - confetti
     duration: 7
-    once: true
+    once: false
     enabled: true

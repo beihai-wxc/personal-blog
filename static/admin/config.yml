@@ -774,10 +774,11 @@ collections:
                 widget: number
                 value_type: int
                 default: 7
-              - label: 每年只播一次
+              - label: 只播一次
                 name: once
                 widget: boolean
-                default: true
+                default: false
+                hint: 关闭 = 当天每次访问首页都播放；打开 = 当天只播一次
               - label: 启用
                 name: enabled
                 widget: boolean
