@@ -155,17 +155,24 @@
     else dialog.setAttribute('open', '');
   }
 
-  // 等展示字体就绪再开，避免先显示系统字体再跳一下（最多等 1.2 秒）
+  // 展示字体：页面一加载就开始下载，弹窗打开时通常已经就绪
+  var fontPromise = null;
+  function preloadFont() {
+    if (fontPromise || !document.fonts || !document.fonts.load) return;
+    fontPromise = document.fonts.load('18px "ZCOOL QingKe HuangYou"', '新年快乐');
+  }
+
+  // 等字体就绪再开，避免先显示系统字体再跳一下（最多等 2.5 秒）
   function openWhenFontReady() {
-    if (!document.fonts || !document.fonts.load) return open();
+    if (!fontPromise) return open();
     var done = false;
     var go = function () {
       if (done) return;
       done = true;
       open();
     };
-    setTimeout(go, 1200);
-    document.fonts.load('18px "ZCOOL QingKe HuangYou"', '新年快乐').then(go, go);
+    setTimeout(go, 2500);
+    fontPromise.then(go, go);
   }
 
   function close() {
@@ -211,6 +218,7 @@
   } else {
     // 生效期内每次都弹
     window.CX_NOTICE = { pending: true, done: false };
+    preloadFont();
     setTimeout(openWhenFontReady, Math.max(0, (current.delay || 0) * 1000));
   }
 

@@ -279,6 +279,20 @@
     raf = requestAnimationFrame(frame);
   }
 
+  // 中间的大字用展示字体，等它就绪再开始（最多等 1.5 秒）
+  function startWhenFontReady() {
+    if (stopped) return;
+    if (!document.fonts || !document.fonts.load) return start();
+    var done = false;
+    var go = function () {
+      if (done || stopped) return;
+      done = true;
+      start();
+    };
+    setTimeout(go, 1500);
+    document.fonts.load('64px "ZCOOL QingKe HuangYou"', hit.greeting || hit.name || '新年快乐').then(go, go);
+  }
+
   function stop(fade) {
     if (stopped) return;
     stopped = true;
@@ -331,6 +345,6 @@
   }
 
   setTimeout(function () {
-    whenNoticeDone(start);
+    whenNoticeDone(startWhenFontReady);
   }, 1200);
 })();
