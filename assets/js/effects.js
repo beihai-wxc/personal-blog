@@ -318,11 +318,14 @@
   function whenNoticeDone(done) {
     var n = window.CX_NOTICE;
     if (!n || !n.pending || n.done) return done();
-    var tries = 0;
+
+    var began = Date.now();
     (function check() {
       if (stopped) return;
-      if (n.done || tries > 120) return done();
-      tries++;
+      var modalOpen = !!document.querySelector('#cx-notice[open]');
+      // 弹窗关掉了 → 放彩蛋；弹窗迟迟没出现（异常兜底）→ 也放
+      if (n.done || (!modalOpen && Date.now() - began > 6000)) return done();
+      // 弹窗还开着 → 一直等，不放
       setTimeout(check, 250);
     })();
   }
