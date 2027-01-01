@@ -1,8 +1,9 @@
 /* 公告 / 祝福弹窗
    - 数据来自 data/announcements.yaml（由页面里的 JSON 脚本块传入）
    - 只显示「已启用 + 在生效期内 + 符合显示范围」里优先级最高的一条
-   - 每条公告只弹一次；关闭后在首页顶部以滑动条的形式继续展示
-   - 关闭方式：按钮、点遮罩、ESC；滑动条点一下可以重新打开弹窗 */
+   - 生效期内每次打开页面都会弹出；点「下次不再弹出」之后只保留首页顶部的公告条
+   - 关闭方式：按钮、点遮罩、ESC（都只是本次关闭，下次还会弹）；
+     公告条点一下可以重新打开弹窗，点 × 之后不再显示 */
 (function () {
   'use strict';
 
@@ -30,26 +31,28 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
 
-  function key(id) {
-    return 'cx-notice-' + id;
+  /* ---------- 本地记录 ---------- */
+  function storageKey(id, suffix) {
+    return 'cx-notice-' + id + suffix;
   }
 
-  function seen(id) {
+  function hasFlag(id, suffix) {
     try {
-      return localStorage.getItem(key(id)) === '1';
+      return localStorage.getItem(storageKey(id, suffix)) === '1';
     } catch (e) {
       return false;
     }
   }
 
-  function mark(id) {
+  function setFlag(id, suffix) {
     try {
-      localStorage.setItem(key(id), '1');
+      localStorage.setItem(storageKey(id, suffix), '1');
     } catch (e) {
       /* 隐私模式下可能写不进去，忽略 */
     }
   }
 
+  /* ---------- 选出当前这条 ---------- */
   function pickActive() {
     var t = today();
     return items
@@ -72,6 +75,13 @@
   var current = list[0];
   var dismissible = current.dismissible !== false;
 
+  // 清掉旧版本留下的「已看过」标记（现在改成每次都弹）
+  try {
+    localStorage.removeItem('cx-notice-' + current.id);
+  } catch (e) {
+    /* 忽略 */
+  }
+
   /* ---------- 填充内容 ---------- */
   var typeEl = dialog.querySelector('[data-notice-type]');
   var titleEl = dialog.querySelector('[data-notice-title]');
@@ -79,6 +89,7 @@
   var barTypeEl = bar.querySelector('[data-notice-bar-type]');
   var barTextEl = bar.querySelector('[data-notice-bar-text]');
   var closeBtn = dialog.querySelector('[data-notice-close]');
+  var muteBtn = dialog.querySelector('[data-notice-mute]');
 
   typeEl.textContent = current.type || '公告';
   titleEl.textContent = current.title || '';
@@ -87,7 +98,10 @@
   barTextEl.textContent =
     (current.title ? current.title + '：' : '') + String(current.body || '').replace(/\s+/g, ' ');
 
-  if (!dismissible) closeBtn.hidden = true;
+  if (!dismissible) {
+    closeBtn.hidden = true;
+    muteBtn.hidden = true;
+  }
 
   /* ---------- 顶部滑动条 ---------- */
   function showBar() {
@@ -144,17 +158,23 @@
     if (e.target === dialog && dismissible) close();
   });
 
+  // 关闭只是本次关闭，不写任何记录，下次还会弹
   dialog.addEventListener('close', function () {
-    mark(current.id);
     showBar();
     if (window.CX_NOTICE) window.CX_NOTICE.done = true;
   });
 
   closeBtn.addEventListener('click', close);
 
+  // 「下次不再弹出」：记下来，之后只保留首页公告条
+  muteBtn.addEventListener('click', function () {
+    setFlag(current.id, '-mute');
+    close();
+  });
+
   bar.querySelector('[data-notice-bar-open]').addEventListener('click', open);
   bar.querySelector('[data-notice-bar-close]').addEventListener('click', function () {
-    mark(current.id + '-bar');
+    setFlag(current.id, '-bar');
     hideBar();
   });
 
@@ -162,14 +182,16 @@
   // 给彩蛋脚本用：有弹窗要弹时先别播，等关闭后再放
   window.CX_NOTICE = { pending: false, done: true };
 
-  if (seen(current.id + '-bar')) return;
+  // 公告条也被关掉了：什么都不显示
+  if (hasFlag(current.id, '-bar')) return;
 
-  if (seen(current.id)) {
+  // 之前点过「下次不再弹出」：只留公告条
+  if (hasFlag(current.id, '-mute')) {
     showBar();
     return;
   }
 
+  // 生效期内每次都弹
   window.CX_NOTICE = { pending: true, done: false };
-
   setTimeout(openWhenFontReady, Math.max(0, (current.delay || 0) * 1000));
 })();

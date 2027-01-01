@@ -2036,6 +2036,18 @@ button {
 .notice-close {
   padding: 8px 14px;
 }
+.notice-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.btn-ghost {
+  font-weight: 400;
+  border-style: dashed;
+}
 
 /* 弹窗关闭后，在首页顶部中间滑下来 */
 .notice-bar {
