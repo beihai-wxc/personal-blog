@@ -2034,7 +2034,8 @@ button {
   width: 100%;
   height: auto;
 }
-.notice-close {
+.notice-close,
+.notice-top {
   padding: 8px 14px;
 }
 .notice-foot {
@@ -2046,7 +2047,8 @@ button {
   gap: 12px;
   margin-top: 28px;
 }
-.notice-foot .btn {
+.notice-foot .btn,
+.notice-top {
   font-size: 15px;
 }
 .btn-ghost {
