@@ -22,6 +22,25 @@
 
   var isHome = document.body.getAttribute('data-home') === '1';
 
+  /* ---------- 公告记录页：重新开启弹窗提示 ---------- */
+  var resetBtn = document.querySelector('[data-notice-reset]');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      items.forEach(function (it) {
+        if (!it || !it.id) return;
+        try {
+          localStorage.removeItem('cx-notice-' + it.id);
+          localStorage.removeItem('cx-notice-' + it.id + '-mute');
+          localStorage.removeItem('cx-notice-' + it.id + '-bar');
+        } catch (e) {
+          /* 忽略 */
+        }
+      });
+      resetBtn.textContent = '已重新开启，回首页即可看到弹窗';
+      resetBtn.disabled = true;
+    });
+  }
+
   function pad(n) {
     return n < 10 ? '0' + n : '' + n;
   }
@@ -160,7 +179,7 @@
 
   // 关闭只是本次关闭，不写任何记录，下次还会弹
   dialog.addEventListener('close', function () {
-    showBar();
+    if (!barDismissed) showBar();
     if (window.CX_NOTICE) window.CX_NOTICE.done = true;
   });
 
@@ -179,19 +198,20 @@
   });
 
   /* ---------- 出现时机 ---------- */
+  // 公告条被 × 关过：之后不再显示公告条，但不影响弹窗
+  var barDismissed = hasFlag(current.id, '-bar');
+  // 点过「下次不再弹出」：之后不再弹窗，只保留公告条
+  var muted = hasFlag(current.id, '-mute');
+
   // 给彩蛋脚本用：有弹窗要弹时先别播，等关闭后再放
   window.CX_NOTICE = { pending: false, done: true };
 
-  // 公告条也被关掉了：什么都不显示
-  if (hasFlag(current.id, '-bar')) return;
-
-  // 之前点过「下次不再弹出」：只留公告条
-  if (hasFlag(current.id, '-mute')) {
-    showBar();
-    return;
+  if (muted) {
+    if (!barDismissed) showBar();
+  } else {
+    // 生效期内每次都弹
+    window.CX_NOTICE = { pending: true, done: false };
+    setTimeout(openWhenFontReady, Math.max(0, (current.delay || 0) * 1000));
   }
 
-  // 生效期内每次都弹
-  window.CX_NOTICE = { pending: true, done: false };
-  setTimeout(openWhenFontReady, Math.max(0, (current.delay || 0) * 1000));
 })();
