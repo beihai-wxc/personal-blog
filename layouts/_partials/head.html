@@ -18,7 +18,10 @@
     <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{ end }}
 {{ end }}
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- /* 文件名保持稳定（不带哈希）：浏览器或 CDN 缓存了旧 HTML 时，样式仍然能找到；
+       版本号用内容哈希放在查询参数里，内容变了就会重新下载 */ -}}
+{{- $css := resources.Get "css/main.css" | minify -}}
+{{- $ver := substr (crypto.SHA256 $css.Content) 0 8 -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}?v={{ $ver }}">
 {{ template "_internal/opengraph.html" . }}
 {{ template "_internal/twitter_cards.html" . }}

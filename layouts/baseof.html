@@ -12,11 +12,11 @@
     {{ partial "tray.html" . }}
     {{ partial "announcements.html" . }}
     {{ partial "effects.html" . }}
-    {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
-    <script src="{{ $js.RelPermalink }}" defer></script>
-    {{ $ann := resources.Get "js/announcements.js" | minify | fingerprint }}
-    <script src="{{ $ann.RelPermalink }}" defer></script>
-    {{ $fx := resources.Get "js/effects.js" | minify | fingerprint }}
-    <script src="{{ $fx.RelPermalink }}" defer></script>
+    {{ $js := resources.Get "js/main.js" | minify }}
+    <script src="{{ $js.RelPermalink }}?v={{ substr (crypto.SHA256 $js.Content) 0 8 }}" defer></script>
+    {{ $ann := resources.Get "js/announcements.js" | minify }}
+    <script src="{{ $ann.RelPermalink }}?v={{ substr (crypto.SHA256 $ann.Content) 0 8 }}" defer></script>
+    {{ $fx := resources.Get "js/effects.js" | minify }}
+    <script src="{{ $fx.RelPermalink }}?v={{ substr (crypto.SHA256 $fx.Content) 0 8 }}" defer></script>
   </body>
 </html>
